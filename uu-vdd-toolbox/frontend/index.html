@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UU 远程 · ARM64 虚拟屏工具箱</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img id="brand-icon" src="icons/aurora-256.png" alt="工具箱图标" /></div>
+      <div>
+        <div class="brand-name">UU · VDD</div>
+        <div class="brand-sub">ARM64 TOOLBOX</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dash"><span class="ico">◈</span>状态总览</button>
+      <button class="nav-item" data-view="drivers"><span class="ico">✦</span>驱动维护<span class="nav-badge" id="nav-count-drivers">–</span></button>
+      <button class="nav-item" data-view="apps"><span class="ico">⬡</span>应用修复<span class="nav-badge" id="nav-count-apps">–</span></button>
+      <button class="nav-item" data-view="diag"><span class="ico">⌁</span>诊断工具</button>
+      <button class="nav-item" data-view="settings"><span class="ico">⚙</span>设置</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="tiny">Secure Boot 保持开启</div>
+      <div class="tiny">WHQL 宿主 + ROOT 持久设备</div>
+      <div class="ver">v0.1.0 · Tauri</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">状态总览</h1>
+        <p class="subtitle">实时监控虚拟显示设备与 UU 补丁状态</p>
+      </div>
+      <div class="top-actions">
+        <button id="elevate-btn" class="btn primary hidden" data-action="elevate">以管理员身份重启</button>
+        <span id="admin-pill" class="pill warn">权限检测中</span>
+        <button class="btn ghost" data-action="refresh">刷新状态</button>
+      </div>
+    </header>
+
+    <section id="view-dash" class="view active">
+      <div class="grid4">
+        <div class="card"><div class="card-label">虚拟显示设备</div><div class="card-value" id="st-device">检测中…</div><div class="card-note">ROOT 枚举 · 重启保留</div></div>
+        <div class="card"><div class="card-label">ARM64 驱动</div><div class="card-value mono small" id="st-driver">检测中…</div><div class="card-note" id="st-driver-note">UMDF 服务二进制</div></div>
+        <div class="card"><div class="card-label">UU 服务</div><div class="card-value" id="st-service">检测中…</div><div class="card-note">GameViewerService</div></div>
+        <div class="card"><div class="card-label">开机兜底任务</div><div class="card-value" id="st-task">检测中…</div><div class="card-note">SYSTEM / AtStartup</div></div>
+      </div>
+      <div class="banner" id="dash-banner">
+        <div class="banner-icon" id="banner-icon">✓</div>
+        <div>
+          <div class="banner-title" id="banner-title">正在检测运行状态…</div>
+          <div class="banner-text" id="banner-text">读取 ROOT 设备、UMDF 驱动与 UU 补丁状态。</div>
+        </div>
+        <button class="btn primary" id="banner-btn" data-module="arm64-vdd" data-maction="repair">立即验证</button>
+      </div>
+      <div class="grid2">
+        <button class="action-card" data-module="arm64-vdd" data-maction="repair">
+          <span class="action-ico">✚</span><span><b>检查并修复驱动</b><small>重建 ROOT 设备、替换 UMDF DLL、注册兜底</small></span>
+        </button>
+        <button class="action-card" data-module="uu-remote" data-maction="inspect">
+          <span class="action-ico app">⬡</span><span><b>检查 UU 补丁状态</b><small>自动发现安装路径并校验服务端/客户端哈希</small></span>
+        </button>
+        <button class="action-card" data-module="arm64-vdd" data-maction="inspect">
+          <span class="action-ico ok">✓</span><span><b>验证驱动链路</b><small>检查设备、驱动哈希、Secure Boot 与开机任务</small></span>
+        </button>
+        <button class="action-card" data-view="settings">
+          <span class="action-ico soft">⚙</span><span><b>外观与快捷方式</b><small>切换深浅色主题、创建桌面快捷方式</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="view-drivers" class="view">
+      <p class="view-hint">驱动模块由后端注册表提供：每个模块自带探测、检查、修复、回滚入口，接入新驱动只需注册模块。</p>
+      <div id="drivers-list" class="module-list"></div>
+    </section>
+
+    <section id="view-apps" class="view">
+      <p class="view-hint">应用修复提供方会自动探测安装目录并校验固定哈希，只在版本匹配时应用补丁。</p>
+      <div id="apps-list" class="module-list"></div>
+    </section>
+
+    <section id="view-diag" class="view">
+      <div class="panel">
+        <h2>虚拟屏底层自检</h2>
+        <p class="hint">无需手机即可验证接口、插屏、模式与拔屏。远程会话进行中请勿点击。</p>
+        <div class="btn-row">
+          <button class="btn" data-tool="idd_status">设备状态</button>
+          <button class="btn" data-tool="idd_plug">插屏 (Dell EDID)</button>
+          <button class="btn" data-tool="idd_modes">设置任意模式</button>
+          <button class="btn" data-tool="idd_out">拔屏</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>日志</h2>
+        <div class="btn-row">
+          <button class="btn" data-tool="ring_log">读取驱动环形日志</button>
+          <button class="btn" data-tool="io_log">查看 IOCTL 日志</button>
+          <button class="btn ghost" data-tool="open_io_log">打开日志文件</button>
+          <button class="btn ghost" data-tool="open_verify">打开验证文档</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="panel settings-panel">
+        <div class="panel-head">
+          <div>
+            <h2>外观主题</h2>
+            <p class="hint">选择浅色、深色，或跟随 Windows 系统设置自动切换。选择后立即生效并保存。</p>
+          </div>
+          <span class="pill" id="theme-effective">当前生效：深色</span>
+        </div>
+        <div class="theme-grid">
+          <button class="theme-card" data-theme-choice="system">
+            <span class="theme-preview theme-preview-system"><i class="half light"></i><i class="half dark"></i><em></em></span>
+            <span class="theme-name">跟随系统</span>
+            <span class="theme-desc">随 Windows 明暗设置自动切换</span>
+          </button>
+          <button class="theme-card" data-theme-choice="light">
+            <span class="theme-preview theme-preview-light"><i></i><b></b><em></em></span>
+            <span class="theme-name">浅色</span>
+            <span class="theme-desc">明亮清爽的浅色界面</span>
+          </button>
+          <button class="theme-card" data-theme-choice="dark">
+            <span class="theme-preview theme-preview-dark"><i></i><b></b><em></em></span>
+            <span class="theme-name">深色</span>
+            <span class="theme-desc">低亮度护眼的深色界面</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <div class="panel-head">
+          <div>
+            <h2>桌面快捷方式</h2>
+            <p class="hint">在桌面创建 <code>UU 虚拟屏工具箱.lnk</code>，使用默认图标，不会改动已有的「UU远程」快捷方式。</p>
+          </div>
+          <span class="pill" id="shortcut-status">检测中…</span>
+        </div>
+        <div class="shortcut-row">
+          <label class="check"><input type="checkbox" id="shortcut-admin" /> <span>以管理员身份启动（UAC 提权，修复 / 回滚时无需再次提权）</span></label>
+          <button class="btn primary" id="create-shortcut" data-action="create-shortcut">创建 / 更新快捷方式</button>
+        </div>
+        <div class="shortcut-path mono" id="shortcut-path">—</div>
+      </div>
+
+      <div class="panel settings-panel">
+        <div class="panel-head">
+          <div>
+            <h2>模块框架</h2>
+            <p class="hint">按「驱动模块 + 应用修复提供方」编译期注册表驱动；界面自动渲染所有已注册模块，新增应用只需注册探测、检查、修复、回滚入口。</p>
+          </div>
+          <span class="pill" id="about-count">—</span>
+        </div>
+        <div class="kv"><span>驱动项目目录</span><b class="mono small" id="about-root">—</b></div>
+        <div class="kv"><span>配置文件位置</span><b class="mono small">%APPDATA%\com.local.uuvdd.toolbox\settings.json</b></div>
+        <div class="kv"><span>已注册提供方</span><b id="about-modules">—</b></div>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn ghost" data-tool="open_verify">打开验证文档</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="console">
+  <div class="console-head"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><b>执行输出</b><button id="clear-log">清空</button></div>
+  <div id="log" class="log"></div>
+</div>
+
+<div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-icon" id="modal-icon">!</div>
+    <h3 id="modal-title">确认操作</h3>
+    <p id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">取消</button>
+      <button class="btn danger" id="modal-ok">确认</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

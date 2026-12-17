@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Allow core IPC for the toolbox window",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

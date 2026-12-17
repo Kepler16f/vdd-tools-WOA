@@ -1,0 +1,791 @@
+1404cd800:  add      byte ptr [rbp + 0x33], al
+1404cd803:  sar      byte ptr [rdx + 0x368], 0x48
+1404cd80a:  lea      ecx, [rbp - 0x10]
+1404cd80d:  call     qword ptr [rip + 0x464f0dd]  ; Qt5Core.dll!??0QRect@@QEAA@HHHH@Z
+1404cd813:  mov      rdx, rax
+1404cd816:  mov      rcx, rbx
+1404cd819:  call     qword ptr [rip + 0x4653211]  ; Qt5Widgets.dll!?setGeometry@QWidget@@QEAAXAEBVQRect@@@Z
+1404cd81f:  mov      rbx, qword ptr [r14 + 0x28]
+1404cd823:  mov      r8d, 0xffffffff
+1404cd829:  lea      rdx, [rip + 0x1cd2630]  ; ->14219fe60
+1404cd830:  lea      rcx, [rbp + 0x20]
+1404cd834:  call     qword ptr [rip + 0x464f976]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cd83a:  nop      
+1404cd83b:  mov      rdx, rax
+1404cd83e:  mov      rcx, rbx
+1404cd841:  call     qword ptr [rip + 0x4653319]  ; Qt5Widgets.dll!?setStyleSheet@QWidget@@QEAAXAEBVQString@@@Z
+1404cd847:  nop      
+1404cd848:  lea      rcx, [rbp + 0x20]
+1404cd84c:  call     qword ptr [rip + 0x464f75e]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cd852:  mov      ecx, 0x68
+1404cd857:  call     0x140008ac1
+1404cd85c:  mov      qword ptr [rbp + 0x20], rax
+1404cd860:  test     rax, rax
+1404cd863:  je       0x1404cd875
+1404cd865:  mov      rdx, rdi
+1404cd868:  mov      rcx, rax
+1404cd86b:  call     0x14006d403
+1404cd870:  mov      rbx, rax
+1404cd873:  jmp      0x1404cd878
+1404cd875:  mov      rbx, rsi
+1404cd878:  mov      qword ptr [r14 + 0x30], rbx
+1404cd87c:  mov      r8d, 0xffffffff
+1404cd882:  lea      rdx, [rip + 0x3bd366f]  ; L"敨灬瑂n"
+1404cd889:  lea      rcx, [rbp + 0x20]
+1404cd88d:  call     qword ptr [rip + 0x464f91d]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cd893:  nop      
+1404cd894:  mov      rdx, rax
+1404cd897:  mov      rcx, rbx
+1404cd89a:  call     qword ptr [rip + 0x464f638]  ; Qt5Core.dll!?setObjectName@QObject@@QEAAXAEBVQString@@@Z
+1404cd8a0:  nop      
+1404cd8a1:  lea      rcx, [rbp + 0x20]
+1404cd8a5:  call     qword ptr [rip + 0x464f705]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cd8ab:  mov      rbx, qword ptr [r14 + 0x30]
+1404cd8af:  mov      dword ptr [rsp + 0x20], 0x30
+1404cd8b7:  mov      r9d, 0x30
+1404cd8bd:  xor      r8d, r8d
+1404cd8c0:  mov      edx, 0x300
+1404cd8c5:  lea      rcx, [rbp - 0x10]
+1404cd8c9:  call     qword ptr [rip + 0x464f021]  ; Qt5Core.dll!??0QRect@@QEAA@HHHH@Z
+1404cd8cf:  mov      rdx, rax
+1404cd8d2:  mov      rcx, rbx
+1404cd8d5:  call     qword ptr [rip + 0x4653155]  ; Qt5Widgets.dll!?setGeometry@QWidget@@QEAAXAEBVQRect@@@Z
+1404cd8db:  mov      rbx, qword ptr [r14 + 0x30]
+1404cd8df:  mov      r8d, 0xffffffff
+1404cd8e5:  lea      rdx, [rip + 0x1cd2574]  ; ->14219fe60
+1404cd8ec:  lea      rcx, [rbp + 0x20]
+1404cd8f0:  call     qword ptr [rip + 0x464f8ba]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cd8f6:  nop      
+1404cd8f7:  mov      rdx, rax
+1404cd8fa:  mov      rcx, rbx
+1404cd8fd:  call     qword ptr [rip + 0x465325d]  ; Qt5Widgets.dll!?setStyleSheet@QWidget@@QEAAXAEBVQString@@@Z
+1404cd903:  nop      
+1404cd904:  lea      rcx, [rbp + 0x20]
+1404cd908:  call     qword ptr [rip + 0x464f6a2]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cd90e:  mov      ecx, 0x68
+1404cd913:  call     0x140008ac1
+1404cd918:  mov      qword ptr [rbp + 0x20], rax
+1404cd91c:  test     rax, rax
+1404cd91f:  je       0x1404cd931
+1404cd921:  mov      rdx, rdi
+1404cd924:  mov      rcx, rax
+1404cd927:  call     0x140058c01
+1404cd92c:  mov      rbx, rax
+1404cd92f:  jmp      0x1404cd934
+1404cd931:  mov      rbx, rsi
+1404cd934:  mov      qword ptr [r14 + 0x38], rbx
+1404cd938:  mov      r8d, 0xffffffff
+1404cd93e:  lea      rdx, [rip + 0x3bd35c3]  ; L"敭獳条䍥湥整䉲湴"
+1404cd945:  lea      rcx, [rbp + 0x20]
+1404cd949:  call     qword ptr [rip + 0x464f861]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cd94f:  nop      
+1404cd950:  mov      rdx, rax
+1404cd953:  mov      rcx, rbx
+1404cd956:  call     qword ptr [rip + 0x464f57c]  ; Qt5Core.dll!?setObjectName@QObject@@QEAAXAEBVQString@@@Z
+1404cd95c:  nop      
+1404cd95d:  lea      rcx, [rbp + 0x20]
+1404cd961:  call     qword ptr [rip + 0x464f649]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cd967:  mov      rbx, qword ptr [r14 + 0x38]
+1404cd96b:  mov      dword ptr [rsp + 0x20], 0x30
+1404cd973:  mov      r9d, 0x30
+1404cd979:  xor      r8d, r8d
+1404cd97c:  mov      edx, 0x2a0
+1404cd981:  lea      rcx, [rbp - 0x10]
+1404cd985:  call     qword ptr [rip + 0x464ef65]  ; Qt5Core.dll!??0QRect@@QEAA@HHHH@Z
+1404cd98b:  mov      rdx, rax
+1404cd98e:  mov      rcx, rbx
+1404cd991:  call     qword ptr [rip + 0x4653099]  ; Qt5Widgets.dll!?setGeometry@QWidget@@QEAAXAEBVQRect@@@Z
+1404cd997:  mov      rbx, qword ptr [r14 + 0x38]
+1404cd99b:  mov      r8d, 0xffffffff
+1404cd9a1:  lea      rdx, [rip + 0x1cd24b8]  ; ->14219fe60
+1404cd9a8:  lea      rcx, [rbp + 0x20]
+1404cd9ac:  call     qword ptr [rip + 0x464f7fe]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cd9b2:  nop      
+1404cd9b3:  mov      rdx, rax
+1404cd9b6:  mov      rcx, rbx
+1404cd9b9:  call     qword ptr [rip + 0x46531a1]  ; Qt5Widgets.dll!?setStyleSheet@QWidget@@QEAAXAEBVQString@@@Z
+1404cd9bf:  nop      
+1404cd9c0:  lea      rcx, [rbp + 0x20]
+1404cd9c4:  call     qword ptr [rip + 0x464f5e6]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cd9ca:  mov      ecx, 0x68
+1404cd9cf:  call     0x140008ac1
+1404cd9d4:  mov      qword ptr [rbp + 0x20], rax
+1404cd9d8:  test     rax, rax
+1404cd9db:  je       0x1404cd9ed
+1404cd9dd:  mov      rdx, rdi
+1404cd9e0:  mov      rcx, rax
+1404cd9e3:  call     0x14006d403
+1404cd9e8:  mov      rbx, rax
+1404cd9eb:  jmp      0x1404cd9f0
+1404cd9ed:  mov      rbx, rsi
+1404cd9f0:  mov      qword ptr [r14 + 0x40], rbx
+1404cd9f4:  mov      r8d, 0xffffffff
+1404cd9fa:  lea      rdx, [rip + 0x3bd351f]  ; L"敳潣摮捓敲湥瑂n"
+1404cda01:  lea      rcx, [rbp + 0x20]
+1404cda05:  call     qword ptr [rip + 0x464f7a5]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cda0b:  nop      
+1404cda0c:  mov      rdx, rax
+1404cda0f:  mov      rcx, rbx
+1404cda12:  call     qword ptr [rip + 0x464f4c0]  ; Qt5Core.dll!?setObjectName@QObject@@QEAAXAEBVQString@@@Z
+1404cda18:  nop      
+1404cda19:  lea      rcx, [rbp + 0x20]
+1404cda1d:  call     qword ptr [rip + 0x464f58d]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cda23:  mov      rbx, qword ptr [r14 + 0x40]
+1404cda27:  mov      dword ptr [rsp + 0x20], 0x30
+1404cda2f:  mov      r9d, 0x30
+1404cda35:  xor      r8d, r8d
+1404cda38:  mov      edx, 0x270
+1404cda3d:  lea      rcx, [rbp - 0x10]
+1404cda41:  call     qword ptr [rip + 0x464eea9]  ; Qt5Core.dll!??0QRect@@QEAA@HHHH@Z
+1404cda47:  mov      rdx, rax
+1404cda4a:  mov      rcx, rbx
+1404cda4d:  call     qword ptr [rip + 0x4652fdd]  ; Qt5Widgets.dll!?setGeometry@QWidget@@QEAAXAEBVQRect@@@Z
+1404cda53:  mov      rbx, qword ptr [r14 + 0x40]
+1404cda57:  mov      r8d, 0xffffffff
+1404cda5d:  lea      rdx, [rip + 0x1cd23fc]  ; ->14219fe60
+1404cda64:  lea      rcx, [rbp + 0x20]
+1404cda68:  call     qword ptr [rip + 0x464f742]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cda6e:  nop      
+1404cda6f:  mov      rdx, rax
+1404cda72:  mov      rcx, rbx
+1404cda75:  call     qword ptr [rip + 0x46530e5]  ; Qt5Widgets.dll!?setStyleSheet@QWidget@@QEAAXAEBVQString@@@Z
+1404cda7b:  nop      
+1404cda7c:  lea      rcx, [rbp + 0x20]
+1404cda80:  call     qword ptr [rip + 0x464f52a]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cda86:  mov      ecx, 0x68
+1404cda8b:  call     0x140008ac1
+1404cda90:  mov      qword ptr [rbp + 0x20], rax
+1404cda94:  test     rax, rax
+1404cda97:  je       0x1404cdaa7
+1404cda99:  mov      rdx, rdi
+1404cda9c:  mov      rcx, rax
+1404cda9f:  call     0x140058c01
+1404cdaa4:  mov      rsi, rax
+1404cdaa7:  mov      qword ptr [r14 + 0x48], rsi
+1404cdaab:  mov      r8d, 0xffffffff
+1404cdab1:  lea      rdx, [rip + 0x3bd3480]  ; L"档湡敧慌杮慵敧瑂n"
+1404cdab8:  lea      rcx, [rbp + 0x20]
+1404cdabc:  call     qword ptr [rip + 0x464f6ee]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cdac2:  nop      
+1404cdac3:  mov      rdx, rax
+1404cdac6:  mov      rcx, rsi
+1404cdac9:  call     qword ptr [rip + 0x464f409]  ; Qt5Core.dll!?setObjectName@QObject@@QEAAXAEBVQString@@@Z
+1404cdacf:  nop      
+1404cdad0:  lea      rcx, [rbp + 0x20]
+1404cdad4:  call     qword ptr [rip + 0x464f4d6]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cdada:  mov      rbx, qword ptr [r14 + 0x48]
+1404cdade:  mov      dword ptr [rsp + 0x20], 0x30
+1404cdae6:  mov      r9d, 0x30
+1404cdaec:  xor      r8d, r8d
+1404cdaef:  mov      edx, 0x240
+1404cdaf4:  lea      rcx, [rbp - 0x10]
+1404cdaf8:  call     qword ptr [rip + 0x464edf2]  ; Qt5Core.dll!??0QRect@@QEAA@HHHH@Z
+1404cdafe:  mov      rdx, rax
+1404cdb01:  mov      rcx, rbx
+1404cdb04:  call     qword ptr [rip + 0x4652f26]  ; Qt5Widgets.dll!?setGeometry@QWidget@@QEAAXAEBVQRect@@@Z
+1404cdb0a:  mov      rbx, qword ptr [r14 + 0x48]
+1404cdb0e:  mov      r8d, 0xffffffff
+1404cdb14:  lea      rdx, [rip + 0x1cd2345]  ; ->14219fe60
+1404cdb1b:  lea      rcx, [rbp + 0x20]
+1404cdb1f:  call     qword ptr [rip + 0x464f68b]  ; Qt5Core.dll!?fromUtf8@QString@@SA?AV1@PEBDH@Z
+1404cdb25:  nop      
+1404cdb26:  mov      rdx, rax
+1404cdb29:  mov      rcx, rbx
+1404cdb2c:  call     qword ptr [rip + 0x465302e]  ; Qt5Widgets.dll!?setStyleSheet@QWidget@@QEAAXAEBVQString@@@Z
+1404cdb32:  nop      
+1404cdb33:  lea      rcx, [rbp + 0x20]
+1404cdb37:  call     qword ptr [rip + 0x464f473]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cdb3d:  mov      dword ptr [rsp + 0x20], 0xffffffff
+1404cdb45:  xor      r9d, r9d
+1404cdb48:  lea      r8, [rip + 0x3bd3401]  ; L"潈敭慐敧楔汴e"
+1404cdb4f:  lea      rdx, [rip + 0x3bd3312]  ; L"潈敭慐敧楔汴䍥慬獳"
+1404cdb56:  lea      rcx, [rbp + 0x20]
+1404cdb5a:  call     qword ptr [rip + 0x464ec10]  ; Qt5Core.dll!?translate@QCoreApplication@@SA?AVQString@@PEBD00H@Z
+1404cdb60:  nop      
+1404cdb61:  mov      rdx, rax
+1404cdb64:  mov      rcx, rdi
+1404cdb67:  call     qword ptr [rip + 0x4652ffb]  ; Qt5Widgets.dll!?setWindowTitle@QWidget@@QEAAXAEBVQString@@@Z
+1404cdb6d:  nop      
+1404cdb6e:  lea      rcx, [rbp + 0x20]
+1404cdb72:  call     qword ptr [rip + 0x464f438]  ; Qt5Core.dll!??1QString@@QEAA@XZ
+1404cdb78:  mov      rcx, rdi
+1404cdb7b:  mov      rbx, qword ptr [rsp + 0x68]
+1404cdb80:  mov      rsi, qword ptr [rsp + 0x70]
+1404cdb85:  add      rsp, 0x40
+1404cdb89:  pop      r14
+1404cdb8b:  pop      rdi
+1404cdb8c:  pop      rbp
+1404cdb8d:  jmp      qword ptr [rip + 0x464ebec]  ; Qt5Core.dll!?connectSlotsByName@QMetaObject@@SAXPEAVQObject@@@Z
+1404cdb94:  int3     
+1404cdb95:  int3     
+1404cdb96:  int3     
+1404cdb97:  int3     
+1404cdb98:  int3     
+1404cdb99:  int3     
+1404cdb9a:  int3     
+1404cdb9b:  int3     
+1404cdb9c:  int3     
+1404cdb9d:  int3     
+1404cdb9e:  int3     
+1404cdb9f:  int3     
+1404cdba0:  int3     
+1404cdba1:  int3     
+1404cdba2:  int3     
+1404cdba3:  int3     
+1404cdba4:  int3     
+1404cdba5:  int3     
+1404cdba6:  int3     
+1404cdba7:  int3     
+1404cdba8:  int3     
+1404cdba9:  int3     
+1404cdbaa:  int3     
+1404cdbab:  int3     
+1404cdbac:  int3     
+1404cdbad:  int3     
+1404cdbae:  int3     
+1404cdbaf:  int3     
+1404cdbb0:  int3     
+1404cdbb1:  int3     
+1404cdbb2:  int3     
+1404cdbb3:  int3     
+1404cdbb4:  int3     
+1404cdbb5:  int3     
+1404cdbb6:  int3     
+1404cdbb7:  int3     
+1404cdbb8:  int3     
+1404cdbb9:  int3     
+1404cdbba:  int3     
+1404cdbbb:  int3     
+1404cdbbc:  int3     
+1404cdbbd:  int3     
+1404cdbbe:  int3     
+1404cdbbf:  int3     
+1404cdbc0:  int3     
+1404cdbc1:  int3     
+1404cdbc2:  int3     
+1404cdbc3:  int3     
+1404cdbc4:  int3     
+1404cdbc5:  int3     
+1404cdbc6:  int3     
+1404cdbc7:  int3     
+1404cdbc8:  int3     
+1404cdbc9:  int3     
+1404cdbca:  int3     
+1404cdbcb:  int3     
+1404cdbcc:  int3     
+1404cdbcd:  int3     
+1404cdbce:  int3     
+1404cdbcf:  int3     
+1404cdbd0:  int3     
+1404cdbd1:  int3     
+1404cdbd2:  int3     
+1404cdbd3:  int3     
+1404cdbd4:  int3     
+1404cdbd5:  int3     
+1404cdbd6:  int3     
+1404cdbd7:  int3     
+1404cdbd8:  int3     
+1404cdbd9:  int3     
+1404cdbda:  int3     
+1404cdbdb:  int3     
+1404cdbdc:  int3     
+1404cdbdd:  int3     
+1404cdbde:  int3     
+1404cdbdf:  int3     
+1404cdbe0:  int3     
+1404cdbe1:  int3     
+1404cdbe2:  int3     
+1404cdbe3:  int3     
+1404cdbe4:  int3     
+1404cdbe5:  int3     
+1404cdbe6:  int3     
+1404cdbe7:  int3     
+1404cdbe8:  int3     
+1404cdbe9:  int3     
+1404cdbea:  int3     
+1404cdbeb:  int3     
+1404cdbec:  int3     
+1404cdbed:  int3     
+1404cdbee:  int3     
+1404cdbef:  int3     
+1404cdbf0:  int3     
+1404cdbf1:  int3     
+1404cdbf2:  int3     
+1404cdbf3:  int3     
+1404cdbf4:  int3     
+1404cdbf5:  int3     
+1404cdbf6:  int3     
+1404cdbf7:  int3     
+1404cdbf8:  int3     
+1404cdbf9:  int3     
+1404cdbfa:  int3     
+1404cdbfb:  int3     
+1404cdbfc:  int3     
+1404cdbfd:  int3     
+1404cdbfe:  int3     
+1404cdbff:  int3     
+1404cdc00:  int3     
+1404cdc01:  int3     
+1404cdc02:  int3     
+1404cdc03:  int3     
+1404cdc04:  int3     
+1404cdc05:  int3     
+1404cdc06:  int3     
+1404cdc07:  int3     
+1404cdc08:  int3     
+1404cdc09:  int3     
+1404cdc0a:  int3     
+1404cdc0b:  int3     
+1404cdc0c:  int3     
+1404cdc0d:  int3     
+1404cdc0e:  int3     
+1404cdc0f:  int3     
+1404cdc10:  int3     
+1404cdc11:  int3     
+1404cdc12:  int3     
+1404cdc13:  int3     
+1404cdc14:  int3     
+1404cdc15:  int3     
+1404cdc16:  int3     
+1404cdc17:  int3     
+1404cdc18:  int3     
+1404cdc19:  int3     
+1404cdc1a:  int3     
+1404cdc1b:  int3     
+1404cdc1c:  int3     
+1404cdc1d:  int3     
+1404cdc1e:  int3     
+1404cdc1f:  int3     
+1404cdc20:  int3     
+1404cdc21:  int3     
+1404cdc22:  int3     
+1404cdc23:  int3     
+1404cdc24:  int3     
+1404cdc25:  int3     
+1404cdc26:  int3     
+1404cdc27:  int3     
+1404cdc28:  int3     
+1404cdc29:  int3     
+1404cdc2a:  int3     
+1404cdc2b:  int3     
+1404cdc2c:  int3     
+1404cdc2d:  int3     
+1404cdc2e:  int3     
+1404cdc2f:  int3     
+1404cdc30:  int3     
+1404cdc31:  int3     
+1404cdc32:  int3     
+1404cdc33:  int3     
+1404cdc34:  int3     
+1404cdc35:  int3     
+1404cdc36:  int3     
+1404cdc37:  int3     
+1404cdc38:  int3     
+1404cdc39:  int3     
+1404cdc3a:  int3     
+1404cdc3b:  int3     
+1404cdc3c:  int3     
+1404cdc3d:  int3     
+1404cdc3e:  int3     
+1404cdc3f:  int3     
+1404cdc40:  int3     
+1404cdc41:  int3     
+1404cdc42:  int3     
+1404cdc43:  int3     
+1404cdc44:  int3     
+1404cdc45:  int3     
+1404cdc46:  int3     
+1404cdc47:  int3     
+1404cdc48:  int3     
+1404cdc49:  int3     
+1404cdc4a:  int3     
+1404cdc4b:  int3     
+1404cdc4c:  int3     
+1404cdc4d:  int3     
+1404cdc4e:  int3     
+1404cdc4f:  int3     
+1404cdc50:  int3     
+1404cdc51:  int3     
+1404cdc52:  int3     
+1404cdc53:  int3     
+1404cdc54:  int3     
+1404cdc55:  int3     
+1404cdc56:  int3     
+1404cdc57:  int3     
+1404cdc58:  int3     
+1404cdc59:  int3     
+1404cdc5a:  int3     
+1404cdc5b:  int3     
+1404cdc5c:  int3     
+1404cdc5d:  int3     
+1404cdc5e:  int3     
+1404cdc5f:  int3     
+1404cdc60:  int3     
+1404cdc61:  int3     
+1404cdc62:  int3     
+1404cdc63:  int3     
+1404cdc64:  int3     
+1404cdc65:  int3     
+1404cdc66:  int3     
+1404cdc67:  int3     
+1404cdc68:  int3     
+1404cdc69:  int3     
+1404cdc6a:  int3     
+1404cdc6b:  int3     
+1404cdc6c:  int3     
+1404cdc6d:  int3     
+1404cdc6e:  int3     
+1404cdc6f:  int3     
+1404cdc70:  int3     
+1404cdc71:  int3     
+1404cdc72:  int3     
+1404cdc73:  int3     
+1404cdc74:  int3     
+1404cdc75:  int3     
+1404cdc76:  int3     
+1404cdc77:  int3     
+1404cdc78:  int3     
+1404cdc79:  int3     
+1404cdc7a:  int3     
+1404cdc7b:  int3     
+1404cdc7c:  int3     
+1404cdc7d:  int3     
+1404cdc7e:  int3     
+1404cdc7f:  int3     
+1404cdc80:  int3     
+1404cdc81:  int3     
+1404cdc82:  int3     
+1404cdc83:  int3     
+1404cdc84:  int3     
+1404cdc85:  int3     
+1404cdc86:  int3     
+1404cdc87:  int3     
+1404cdc88:  int3     
+1404cdc89:  int3     
+1404cdc8a:  int3     
+1404cdc8b:  int3     
+1404cdc8c:  int3     
+1404cdc8d:  int3     
+1404cdc8e:  int3     
+1404cdc8f:  int3     
+1404cdc90:  int3     
+1404cdc91:  int3     
+1404cdc92:  int3     
+1404cdc93:  int3     
+1404cdc94:  int3     
+1404cdc95:  int3     
+1404cdc96:  int3     
+1404cdc97:  int3     
+1404cdc98:  int3     
+1404cdc99:  int3     
+1404cdc9a:  int3     
+1404cdc9b:  int3     
+1404cdc9c:  int3     
+1404cdc9d:  int3     
+1404cdc9e:  int3     
+1404cdc9f:  int3     
+1404cdca0:  int3     
+1404cdca1:  int3     
+1404cdca2:  int3     
+1404cdca3:  int3     
+1404cdca4:  int3     
+1404cdca5:  int3     
+1404cdca6:  int3     
+1404cdca7:  int3     
+1404cdca8:  int3     
+1404cdca9:  int3     
+1404cdcaa:  int3     
+1404cdcab:  int3     
+1404cdcac:  int3     
+1404cdcad:  int3     
+1404cdcae:  int3     
+1404cdcaf:  int3     
+1404cdcb0:  int3     
+1404cdcb1:  int3     
+1404cdcb2:  int3     
+1404cdcb3:  int3     
+1404cdcb4:  int3     
+1404cdcb5:  int3     
+1404cdcb6:  int3     
+1404cdcb7:  int3     
+1404cdcb8:  int3     
+1404cdcb9:  int3     
+1404cdcba:  int3     
+1404cdcbb:  int3     
+1404cdcbc:  int3     
+1404cdcbd:  int3     
+1404cdcbe:  int3     
+1404cdcbf:  int3     
+1404cdcc0:  int3     
+1404cdcc1:  int3     
+1404cdcc2:  int3     
+1404cdcc3:  int3     
+1404cdcc4:  int3     
+1404cdcc5:  int3     
+1404cdcc6:  int3     
+1404cdcc7:  int3     
+1404cdcc8:  int3     
+1404cdcc9:  int3     
+1404cdcca:  int3     
+1404cdccb:  int3     
+1404cdccc:  int3     
+1404cdccd:  int3     
+1404cdcce:  int3     
+1404cdccf:  int3     
+1404cdcd0:  int3     
+1404cdcd1:  int3     
+1404cdcd2:  int3     
+1404cdcd3:  int3     
+1404cdcd4:  int3     
+1404cdcd5:  int3     
+1404cdcd6:  int3     
+1404cdcd7:  int3     
+1404cdcd8:  int3     
+1404cdcd9:  int3     
+1404cdcda:  int3     
+1404cdcdb:  int3     
+1404cdcdc:  int3     
+1404cdcdd:  int3     
+1404cdcde:  int3     
+1404cdcdf:  int3     
+1404cdce0:  int3     
+1404cdce1:  int3     
+1404cdce2:  int3     
+1404cdce3:  int3     
+1404cdce4:  int3     
+1404cdce5:  int3     
+1404cdce6:  int3     
+1404cdce7:  int3     
+1404cdce8:  int3     
+1404cdce9:  int3     
+1404cdcea:  int3     
+1404cdceb:  int3     
+1404cdcec:  int3     
+1404cdced:  int3     
+1404cdcee:  int3     
+1404cdcef:  int3     
+1404cdcf0:  int3     
+1404cdcf1:  int3     
+1404cdcf2:  int3     
+1404cdcf3:  int3     
+1404cdcf4:  int3     
+1404cdcf5:  int3     
+1404cdcf6:  int3     
+1404cdcf7:  int3     
+1404cdcf8:  int3     
+1404cdcf9:  int3     
+1404cdcfa:  int3     
+1404cdcfb:  int3     
+1404cdcfc:  int3     
+1404cdcfd:  int3     
+1404cdcfe:  int3     
+1404cdcff:  int3     
+1404cdd00:  int3     
+1404cdd01:  int3     
+1404cdd02:  int3     
+1404cdd03:  int3     
+1404cdd04:  int3     
+1404cdd05:  int3     
+1404cdd06:  int3     
+1404cdd07:  int3     
+1404cdd08:  int3     
+1404cdd09:  int3     
+1404cdd0a:  int3     
+1404cdd0b:  int3     
+1404cdd0c:  int3     
+1404cdd0d:  int3     
+1404cdd0e:  int3     
+1404cdd0f:  int3     
+1404cdd10:  int3     
+1404cdd11:  int3     
+1404cdd12:  int3     
+1404cdd13:  int3     
+1404cdd14:  int3     
+1404cdd15:  int3     
+1404cdd16:  int3     
+1404cdd17:  int3     
+1404cdd18:  int3     
+1404cdd19:  int3     
+1404cdd1a:  int3     
+1404cdd1b:  int3     
+1404cdd1c:  int3     
+1404cdd1d:  int3     
+1404cdd1e:  int3     
+1404cdd1f:  int3     
+1404cdd20:  int3     
+1404cdd21:  int3     
+1404cdd22:  int3     
+1404cdd23:  int3     
+1404cdd24:  int3     
+1404cdd25:  int3     
+1404cdd26:  int3     
+1404cdd27:  int3     
+1404cdd28:  int3     
+1404cdd29:  int3     
+1404cdd2a:  int3     
+1404cdd2b:  int3     
+1404cdd2c:  int3     
+1404cdd2d:  int3     
+1404cdd2e:  int3     
+1404cdd2f:  int3     
+1404cdd30:  int3     
+1404cdd31:  int3     
+1404cdd32:  int3     
+1404cdd33:  int3     
+1404cdd34:  int3     
+1404cdd35:  int3     
+1404cdd36:  int3     
+1404cdd37:  int3     
+1404cdd38:  int3     
+1404cdd39:  int3     
+1404cdd3a:  int3     
+1404cdd3b:  int3     
+1404cdd3c:  int3     
+1404cdd3d:  int3     
+1404cdd3e:  int3     
+1404cdd3f:  int3     
+1404cdd40:  int3     
+1404cdd41:  int3     
+1404cdd42:  int3     
+1404cdd43:  int3     
+1404cdd44:  int3     
+1404cdd45:  int3     
+1404cdd46:  int3     
+1404cdd47:  int3     
+1404cdd48:  int3     
+1404cdd49:  int3     
+1404cdd4a:  int3     
+1404cdd4b:  int3     
+1404cdd4c:  int3     
+1404cdd4d:  int3     
+1404cdd4e:  int3     
+1404cdd4f:  int3     
+1404cdd50:  int3     
+1404cdd51:  int3     
+1404cdd52:  int3     
+1404cdd53:  int3     
+1404cdd54:  int3     
+1404cdd55:  int3     
+1404cdd56:  int3     
+1404cdd57:  int3     
+1404cdd58:  int3     
+1404cdd59:  int3     
+1404cdd5a:  int3     
+1404cdd5b:  int3     
+1404cdd5c:  int3     
+1404cdd5d:  int3     
+1404cdd5e:  int3     
+1404cdd5f:  int3     
+1404cdd60:  int3     
+1404cdd61:  int3     
+1404cdd62:  int3     
+1404cdd63:  int3     
+1404cdd64:  int3     
+1404cdd65:  int3     
+1404cdd66:  int3     
+1404cdd67:  int3     
+1404cdd68:  int3     
+1404cdd69:  int3     
+1404cdd6a:  int3     
+1404cdd6b:  int3     
+1404cdd6c:  int3     
+1404cdd6d:  int3     
+1404cdd6e:  int3     
+1404cdd6f:  int3     
+1404cdd70:  int3     
+1404cdd71:  int3     
+1404cdd72:  int3     
+1404cdd73:  int3     
+1404cdd74:  int3     
+1404cdd75:  int3     
+1404cdd76:  int3     
+1404cdd77:  int3     
+1404cdd78:  int3     
+1404cdd79:  int3     
+1404cdd7a:  int3     
+1404cdd7b:  int3     
+1404cdd7c:  int3     
+1404cdd7d:  int3     
+1404cdd7e:  int3     
+1404cdd7f:  int3     
+1404cdd80:  int3     
+1404cdd81:  int3     
+1404cdd82:  int3     
+1404cdd83:  int3     
+1404cdd84:  int3     
+1404cdd85:  int3     
+1404cdd86:  int3     
+1404cdd87:  int3     
+1404cdd88:  int3     
+1404cdd89:  int3     
+1404cdd8a:  int3     
+1404cdd8b:  int3     
+1404cdd8c:  int3     
+1404cdd8d:  int3     
+1404cdd8e:  int3     
+1404cdd8f:  int3     
+1404cdd90:  int3     
+1404cdd91:  int3     
+1404cdd92:  int3     
+1404cdd93:  int3     
+1404cdd94:  int3     
+1404cdd95:  int3     
+1404cdd96:  int3     
+1404cdd97:  int3     
+1404cdd98:  int3     
+1404cdd99:  int3     
+1404cdd9a:  int3     
+1404cdd9b:  int3     
+1404cdd9c:  int3     
+1404cdd9d:  int3     
+1404cdd9e:  int3     
+1404cdd9f:  int3     
+1404cdda0:  int3     
+1404cdda1:  int3     
+1404cdda2:  int3     
+1404cdda3:  int3     
+1404cdda4:  int3     
+1404cdda5:  int3     
+1404cdda6:  int3     
+1404cdda7:  int3     
+1404cdda8:  int3     
+1404cdda9:  int3     
+1404cddaa:  int3     
+1404cddab:  int3     
+1404cddac:  int3     
+1404cddad:  int3     
+1404cddae:  int3     
+1404cddaf:  int3     
+1404cddb0:  int3     
+1404cddb1:  int3     
+1404cddb2:  int3     
+1404cddb3:  int3     
+1404cddb4:  int3     
+1404cddb5:  int3     
+1404cddb6:  int3     
+1404cddb7:  int3     
+1404cddb8:  int3     
+1404cddb9:  int3     
+1404cddba:  int3     
+1404cddbb:  int3     
+1404cddbc:  int3     
+1404cddbd:  int3     
+1404cddbe:  int3     
+1404cddbf:  int3     
+1404cddc0:  mov      qword ptr [rsp + 8], rbx
+1404cddc5:  push     rdi
+1404cddc6:  sub      rsp, 0x40
+1404cddca:  mov      rdi, r8
+1404cddcd:  cmp      edx, 4
+1404cddd0:  jne      0x1404cde63
+1404cddd6:  mov      dl, 0x20
+1404cddd8:  lea      rcx, [rsp + 0x58]
+1404cdddd:  call     qword ptr [rip + 0x464f32d]  ; Qt5Core.dll!??0QChar@@QEAA@UQLatin1Char@@@Z
+1404cdde3:  movzx    ebx, word ptr [rax]
+1404cdde6:  mov      rdx, rdi
+1404cdde9:  lea      rcx, [rsp + 0x38]
+1404cddee:  call     qword ptr [rip + 0x464f5b4]  ; Qt5Core.dll!?fromStdWString@QString@@SA?AV1@AEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z
+1404cddf4:  nop      
+1404cddf5:  mov      word ptr [rsp + 0x20], bx
+1404cddfa:  xor      r9d, r9d
+1404cddfd:  mov      r8, rax

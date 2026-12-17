@@ -1,0 +1,30 @@
+{
+  "productName": "DeskGuard",
+  "version": "0.1.0",
+  "identifier": "local.deskguard.woa",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "DeskGuard  /  UU 远程 · ARM64 显示工具箱",
+        "width": 954,
+        "height": 736,
+        "minWidth": 740,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}

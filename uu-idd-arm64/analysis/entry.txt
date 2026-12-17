@@ -1,0 +1,412 @@
+140c0d9c0:  int3     
+140c0d9c1:  int3     
+140c0d9c2:  int3     
+140c0d9c3:  int3     
+140c0d9c4:  int3     
+140c0d9c5:  int3     
+140c0d9c6:  int3     
+140c0d9c7:  int3     
+140c0d9c8:  int3     
+140c0d9c9:  int3     
+140c0d9ca:  int3     
+140c0d9cb:  int3     
+140c0d9cc:  int3     
+140c0d9cd:  int3     
+140c0d9ce:  int3     
+140c0d9cf:  int3     
+140c0d9d0:  int3     
+140c0d9d1:  int3     
+140c0d9d2:  int3     
+140c0d9d3:  int3     
+140c0d9d4:  int3     
+140c0d9d5:  int3     
+140c0d9d6:  int3     
+140c0d9d7:  int3     
+140c0d9d8:  int3     
+140c0d9d9:  int3     
+140c0d9da:  int3     
+140c0d9db:  int3     
+140c0d9dc:  int3     
+140c0d9dd:  int3     
+140c0d9de:  int3     
+140c0d9df:  int3     
+140c0d9e0:  int3     
+140c0d9e1:  int3     
+140c0d9e2:  int3     
+140c0d9e3:  int3     
+140c0d9e4:  int3     
+140c0d9e5:  int3     
+140c0d9e6:  int3     
+140c0d9e7:  int3     
+140c0d9e8:  int3     
+140c0d9e9:  int3     
+140c0d9ea:  int3     
+140c0d9eb:  int3     
+140c0d9ec:  int3     
+140c0d9ed:  int3     
+140c0d9ee:  int3     
+140c0d9ef:  int3     
+140c0d9f0:  int3     
+140c0d9f1:  int3     
+140c0d9f2:  int3     
+140c0d9f3:  int3     
+140c0d9f4:  int3     
+140c0d9f5:  int3     
+140c0d9f6:  int3     
+140c0d9f7:  int3     
+140c0d9f8:  int3     
+140c0d9f9:  int3     
+140c0d9fa:  int3     
+140c0d9fb:  int3     
+140c0d9fc:  int3     
+140c0d9fd:  int3     
+140c0d9fe:  int3     
+140c0d9ff:  int3     
+140c0da00:  mov      qword ptr [rsp + 8], rbx
+140c0da05:  push     rdi
+140c0da06:  sub      rsp, 0x20
+140c0da0a:  mov      rdi, r8
+140c0da0d:  mov      rbx, rcx
+140c0da10:  call     0x140039b9e
+140c0da15:  mov      r9, qword ptr [rbx + 0x28]
+140c0da19:  test     r9, r9
+140c0da1c:  je       0x140c0da41
+140c0da1e:  mov      ecx, dword ptr [rdi]
+140c0da20:  cmp      ecx, 4
+140c0da23:  je       0x140c0da41
+140c0da25:  lea      eax, [rcx - 5]
+140c0da28:  cmp      eax, 1
+140c0da2b:  jbe      0x140c0da41
+140c0da2d:  lea      r8, [rdi + 0x28]
+140c0da31:  call     0x140c0ecf0
+140c0da36:  mov      edx, eax
+140c0da38:  mov      rcx, r9
+140c0da3b:  mov      rax, qword ptr [r9]
+140c0da3e:  call     qword ptr [rax + 0x18]
+140c0da41:  mov      rbx, qword ptr [rsp + 0x30]
+140c0da46:  add      rsp, 0x20
+140c0da4a:  pop      rdi
+140c0da4b:  ret      
+140c0da4c:  int3     
+140c0da4d:  int3     
+140c0da4e:  int3     
+140c0da4f:  int3     
+140c0da50:  int3     
+140c0da51:  int3     
+140c0da52:  int3     
+140c0da53:  int3     
+140c0da54:  int3     
+140c0da55:  int3     
+140c0da56:  int3     
+140c0da57:  int3     
+140c0da58:  int3     
+140c0da59:  int3     
+140c0da5a:  int3     
+140c0da5b:  int3     
+140c0da5c:  int3     
+140c0da5d:  int3     
+140c0da5e:  int3     
+140c0da5f:  int3     
+140c0da60:  jmp      0x140039b9e
+140c0da65:  int3     
+140c0da66:  int3     
+140c0da67:  int3     
+140c0da68:  int3     
+140c0da69:  int3     
+140c0da6a:  int3     
+140c0da6b:  int3     
+140c0da6c:  int3     
+140c0da6d:  int3     
+140c0da6e:  int3     
+140c0da6f:  int3     
+140c0da70:  mov      qword ptr [rsp + 0x18], rbx
+140c0da75:  push     rbp
+140c0da76:  push     rsi
+140c0da77:  push     rdi
+140c0da78:  push     r12
+140c0da7a:  push     r13
+140c0da7c:  push     r14
+140c0da7e:  push     r15
+140c0da80:  lea      rbp, [rsp - 0x130]
+140c0da88:  sub      rsp, 0x230
+140c0da8f:  mov      rax, qword ptr [rip + 0x3c0d66a]  ; ->14481b100
+140c0da96:  xor      rax, rsp
+140c0da99:  mov      qword ptr [rbp + 0x120], rax
+140c0daa0:  mov      qword ptr [rsp + 0x40], rdx
+140c0daa5:  mov      r13, rcx
+140c0daa8:  xor      r15d, r15d
+140c0daab:  mov      dword ptr [rsp + 0x30], r15d
+140c0dab0:  cmp      qword ptr [rcx + 0x18], r15
+140c0dab4:  jne      0x140c0db2b
+140c0dab6:  mov      ecx, 3
+140c0dabb:  call     0x14008ce70
+140c0dac0:  test     al, al
+140c0dac2:  je       0x140c0db13
+140c0dac4:  mov      byte ptr [rsp + 0x28], r15b
+140c0dac9:  mov      dword ptr [rsp + 0x20], 0x73
+140c0dad1:  lea      r9, [rip + 0x3522d98]  ; L"㩄湜摲眭湩潤獷挭楬湥⵴楧汴扡睜牯屫ㄱㄳ㑜㐲㠶尸潳牵散獜捲捜楬湥彴潣敲桜浯灥条履敳潣摮獟牣敥屮牰獥湥整屲敳潣摮獟牣敥彮牰獥湥整⹲灣p"
+140c0dad8:  lea      r8, [rip + 0x34a0fb9]  ; L"汃敩瑮匮牣敥㉮"
+140c0dadf:  mov      edx, 3
+140c0dae4:  lea      rcx, [rbp - 0x50]
+140c0dae8:  call     0x140088735
+140c0daed:  nop      
+140c0daee:  mov      r15d, 1
+140c0daf4:  mov      dword ptr [rsp + 0x30], r15d
+140c0daf9:  cmp      byte ptr [rax + 0xf8], 0
+140c0db00:  je       0x140c0db13
+140c0db02:  lea      rcx, [rax + 0x10]
+140c0db06:  lea      rdx, [rip + 0x3522e43]  ; L"敳潣摮獟牣敥彮湥牴⁹敲畳瑬戽潬正摥爠慥潳㵮潭敤彬湵癡楡慬汢e"
+140c0db0d:  call     0x14001428b
+140c0db12:  nop      
+140c0db13:  test     r15b, 1
+140c0db17:  je       0x140c0de11
+140c0db1d:  lea      rcx, [rbp - 0x50]
+140c0db21:  call     0x1400b31e7
+140c0db26:  jmp      0x140c0de11
+140c0db2b:  call     0x140088d8e
+140c0db30:  test     rax, rax
+140c0db33:  je       0x140c0dbb1
+140c0db35:  mov      rcx, rax
+140c0db38:  call     0x14000b8d4
+140c0db3d:  test     rax, rax
+140c0db40:  je       0x140c0dbb1
+140c0db42:  lea      rdx, [rsp + 0x60]
+140c0db47:  mov      rcx, rax
+140c0db4a:  call     0x140032150
+140c0db4f:  mov      r8, rax
+140c0db52:  xorps    xmm0, xmm0
+140c0db55:  movdqu   xmmword ptr [rsp + 0x30], xmm0
+140c0db5b:  mov      rdx, qword ptr [rax + 8]
+140c0db5f:  test     rdx, rdx
+140c0db62:  je       0x140c0dba0
+140c0db64:  mov      eax, dword ptr [rdx + 8]
+140c0db67:  test     eax, eax
+140c0db69:  je       0x140c0dba0
+140c0db6b:  nop      dword ptr [rax + rax]
+140c0db70:  lea      ecx, [rax + 1]
+140c0db73:  lock cmpxchg dword ptr [rdx + 8], ecx
+140c0db78:  je       0x140c0db8f
+140c0db7a:  test     eax, eax
+140c0db7c:  jne      0x140c0db70
+140c0db7e:  lea      rax, [rsp + 0x30]
+140c0db83:  mov      ebx, 6
+140c0db88:  mov      r12, qword ptr [rsp + 0x30]
+140c0db8d:  jmp      0x140c0dbc7
+140c0db8f:  mov      rax, qword ptr [r8]
+140c0db92:  mov      qword ptr [rsp + 0x30], rax
+140c0db97:  mov      rax, qword ptr [r8 + 8]
+140c0db9b:  mov      qword ptr [rsp + 0x38], rax
+140c0dba0:  lea      rax, [rsp + 0x30]
+140c0dba5:  mov      ebx, 6
+140c0dbaa:  mov      r12, qword ptr [rsp + 0x30]
+140c0dbaf:  jmp      0x140c0dbc7
+140c0dbb1:  mov      qword ptr [rbp + 0xc8], r15
+140c0dbb8:  lea      rax, [rbp + 0xc0]
+140c0dbbf:  mov      ebx, 8
+140c0dbc4:  mov      r12, r15
+140c0dbc7:  mov      qword ptr [rsp + 0x50], r12
+140c0dbcc:  mov      rdi, qword ptr [rax + 8]
+140c0dbd0:  mov      qword ptr [rsp + 0x58], rdi
+140c0dbd5:  mov      qword ptr [rax], r15
+140c0dbd8:  mov      qword ptr [rax + 8], r15
+140c0dbdc:  mov      esi, 0xffffffff
+140c0dbe1:  test     bl, 8
+140c0dbe4:  je       0x140c0dc20
+140c0dbe6:  and      ebx, 0xfffffff7
+140c0dbe9:  mov      r14, qword ptr [rbp + 0xc8]
+140c0dbf0:  test     r14, r14
+140c0dbf3:  je       0x140c0dc20
+140c0dbf5:  mov      eax, esi
+140c0dbf7:  lock xadd dword ptr [r14 + 8], eax
+140c0dbfd:  cmp      eax, 1
+140c0dc00:  jne      0x140c0dc20
+140c0dc02:  mov      rax, qword ptr [r14]
+140c0dc05:  mov      rcx, r14
+140c0dc08:  call     qword ptr [rax]
+140c0dc0a:  mov      eax, esi
+140c0dc0c:  lock xadd dword ptr [r14 + 0xc], eax
+140c0dc12:  cmp      eax, 1
+140c0dc15:  jne      0x140c0dc20
+140c0dc17:  mov      rax, qword ptr [r14]
+140c0dc1a:  mov      rcx, r14
+140c0dc1d:  call     qword ptr [rax + 8]
+140c0dc20:  test     bl, 4
+140c0dc23:  je       0x140c0dc5d
+140c0dc25:  and      ebx, 0xfffffffb
+140c0dc28:  mov      r14, qword ptr [rsp + 0x38]
+140c0dc2d:  test     r14, r14
+140c0dc30:  je       0x140c0dc5d
+140c0dc32:  mov      eax, esi
+140c0dc34:  lock xadd dword ptr [r14 + 8], eax
+140c0dc3a:  cmp      eax, 1
+140c0dc3d:  jne      0x140c0dc5d
+140c0dc3f:  mov      rax, qword ptr [r14]
+140c0dc42:  mov      rcx, r14
+140c0dc45:  call     qword ptr [rax]
+140c0dc47:  mov      eax, esi
+140c0dc49:  lock xadd dword ptr [r14 + 0xc], eax
+140c0dc4f:  cmp      eax, 1
+140c0dc52:  jne      0x140c0dc5d
+140c0dc54:  mov      rax, qword ptr [r14]
+140c0dc57:  mov      rcx, r14
+140c0dc5a:  call     qword ptr [rax + 8]
+140c0dc5d:  test     bl, 2
+140c0dc60:  je       0x140c0dc81
+140c0dc62:  and      ebx, 0xfffffffd
+140c0dc65:  mov      rcx, qword ptr [rsp + 0x68]
+140c0dc6a:  test     rcx, rcx
+140c0dc6d:  je       0x140c0dc81
+140c0dc6f:  mov      eax, esi
+140c0dc71:  lock xadd dword ptr [rcx + 0xc], eax
+140c0dc76:  cmp      eax, 1
+140c0dc79:  jne      0x140c0dc81
+140c0dc7b:  mov      rax, qword ptr [rcx]
+140c0dc7e:  call     qword ptr [rax + 8]
+140c0dc81:  test     r12, r12
+140c0dc84:  jne      0x140c0dd16
+140c0dc8a:  mov      ecx, 3
+140c0dc8f:  call     0x14008ce70
+140c0dc94:  test     al, al
+140c0dc96:  je       0x140c0dce3
+140c0dc98:  mov      byte ptr [rsp + 0x28], r12b
+140c0dc9d:  mov      dword ptr [rsp + 0x20], 0x7b
+140c0dca5:  lea      r9, [rip + 0x3522bc4]  ; L"㩄湜摲眭湩潤獷挭楬湥⵴楧汴扡睜牯屫ㄱㄳ㑜㐲㠶尸潳牵散獜捲捜楬湥彴潣敲桜浯灥条履敳潣摮獟牣敥屮牰獥湥整屲敳潣摮獟牣敥彮牰獥湥整⹲灣p"
+140c0dcac:  lea      r8, [rip + 0x34a0de5]  ; L"汃敩瑮匮牣敥㉮"
+140c0dcb3:  mov      edx, 3
+140c0dcb8:  lea      rcx, [rbp - 0x50]
+140c0dcbc:  call     0x140088735
+140c0dcc1:  nop      
+140c0dcc2:  or       ebx, 0x10
+140c0dcc5:  mov      dword ptr [rsp + 0x30], ebx
+140c0dcc9:  cmp      byte ptr [rax + 0xf8], r12b
+140c0dcd0:  je       0x140c0dce3
+140c0dcd2:  lea      rcx, [rax + 0x10]
+140c0dcd6:  lea      rdx, [rip + 0x3522cbb]  ; L"敳潣摮獟牣敥彮湥牴⁹敲畳瑬愽汬睯摥爠慥潳㵮档捥敫彲湵癡楡慬汢e"
+140c0dcdd:  call     0x14001428b
+140c0dce2:  nop      
+140c0dce3:  test     bl, 0x10
+140c0dce6:  je       0x140c0dcf1
+140c0dce8:  lea      rcx, [rbp - 0x50]
+140c0dcec:  call     0x1400b31e7
+140c0dcf1:  mov      rbx, qword ptr [r13 + 0x18]
+140c0dcf5:  mov      rdx, qword ptr [rsp + 0x40]
+140c0dcfa:  lea      rcx, [rbp + 0xc0]
+140c0dd01:  call     0x140018d40
+140c0dd06:  mov      rdx, rax
+140c0dd09:  mov      rcx, rbx
+140c0dd0c:  call     0x140016b3a
+140c0dd11:  jmp      0x140c0dde5
+140c0dd16:  lea      rax, [rsp + 0x70]
+140c0dd1b:  mov      qword ptr [rsp + 0x30], rax
+140c0dd20:  mov      qword ptr [rbp + 0xc0], r13
+140c0dd27:  mov      rdx, qword ptr [rsp + 0x40]
+140c0dd2c:  lea      rcx, [rbp + 0xc8]
+140c0dd33:  call     0x140018d40
+140c0dd38:  nop      
+140c0dd39:  xorps    xmm0, xmm0
+140c0dd3c:  movdqu   xmmword ptr [rsp + 0x40], xmm0
+140c0dd42:  mov      rcx, qword ptr [r13 + 8]
+140c0dd46:  test     rcx, rcx
+140c0dd49:  je       0x140c0dd5d
+140c0dd4b:  mov      rax, qword ptr [r13]
+140c0dd4f:  mov      qword ptr [rsp + 0x40], rax
+140c0dd54:  mov      qword ptr [rsp + 0x48], rcx
+140c0dd59:  lock inc dword ptr [rcx + 0xc]
+140c0dd5d:  lea      r8, [rbp + 0xc0]
+140c0dd64:  lea      rdx, [rsp + 0x40]
+140c0dd69:  lea      rcx, [rbp + 0xe8]
+140c0dd70:  call     0x140c07070
+140c0dd75:  nop      
+140c0dd76:  mov      qword ptr [rbp - 0x58], r15
+140c0dd7a:  lea      rcx, [rbp + 0xe8]
+140c0dd81:  call     0x140c05120
+140c0dd86:  test     al, al
+140c0dd88:  je       0x140c0dd9a
+140c0dd8a:  lea      rcx, [rbp + 0xe8]
+140c0dd91:  call     0x140c035d0
+140c0dd96:  mov      qword ptr [rbp - 0x58], rax
+140c0dd9a:  lea      r8, [rsp + 0x70]
+140c0dd9f:  mov      edx, 0x12
+140c0dda4:  mov      rcx, r12
+140c0dda7:  call     0x14003bcaf
+140c0ddac:  nop      
+140c0ddad:  lea      rcx, [rbp + 0x100]
+140c0ddb4:  call     0x14005fc04
+140c0ddb9:  mov      rcx, qword ptr [rbp + 0xf0]
+140c0ddc0:  test     rcx, rcx
+140c0ddc3:  je       0x140c0ddd8
+140c0ddc5:  mov      eax, esi
+140c0ddc7:  lock xadd dword ptr [rcx + 0xc], eax
+140c0ddcc:  cmp      eax, 1
+140c0ddcf:  jne      0x140c0ddd8
+140c0ddd1:  mov      rax, qword ptr [rcx]
+140c0ddd4:  call     qword ptr [rax + 8]
+140c0ddd7:  nop      
+140c0ddd8:  lea      rcx, [rbp + 0xc8]
+140c0dddf:  call     0x14005fc04
+140c0dde4:  nop      
+140c0dde5:  test     rdi, rdi
+140c0dde8:  je       0x140c0de11
+140c0ddea:  mov      eax, esi
+140c0ddec:  lock xadd dword ptr [rdi + 8], eax
+140c0ddf1:  cmp      eax, 1
+140c0ddf4:  jne      0x140c0de11
+140c0ddf6:  mov      rax, qword ptr [rdi]
+140c0ddf9:  mov      rcx, rdi
+140c0ddfc:  call     qword ptr [rax]
+140c0ddfe:  lock xadd dword ptr [rdi + 0xc], esi
+140c0de03:  cmp      esi, 1
+140c0de06:  jne      0x140c0de11
+140c0de08:  mov      rax, qword ptr [rdi]
+140c0de0b:  mov      rcx, rdi
+140c0de0e:  call     qword ptr [rax + 8]
+140c0de11:  mov      rcx, qword ptr [rbp + 0x120]
+140c0de18:  xor      rcx, rsp
+140c0de1b:  call     0x14005cedc
+140c0de20:  mov      rbx, qword ptr [rsp + 0x280]
+140c0de28:  add      rsp, 0x230
+140c0de2f:  pop      r15
+140c0de31:  pop      r14
+140c0de33:  pop      r13
+140c0de35:  pop      r12
+140c0de37:  pop      rdi
+140c0de38:  pop      rsi
+140c0de39:  pop      rbp
+140c0de3a:  ret      
+140c0de3b:  int3     
+140c0de3c:  int3     
+140c0de3d:  int3     
+140c0de3e:  int3     
+140c0de3f:  int3     
+140c0de40:  int3     
+140c0de41:  int3     
+140c0de42:  int3     
+140c0de43:  int3     
+140c0de44:  int3     
+140c0de45:  int3     
+140c0de46:  int3     
+140c0de47:  int3     
+140c0de48:  int3     
+140c0de49:  int3     
+140c0de4a:  int3     
+140c0de4b:  int3     
+140c0de4c:  int3     
+140c0de4d:  int3     
+140c0de4e:  int3     
+140c0de4f:  int3     
+140c0de50:  int3     
+140c0de51:  int3     
+140c0de52:  int3     
+140c0de53:  int3     
+140c0de54:  int3     
+140c0de55:  int3     
+140c0de56:  int3     
+140c0de57:  int3     
+140c0de58:  int3     
+140c0de59:  int3     
+140c0de5a:  int3     
+140c0de5b:  int3     
+140c0de5c:  int3     
+140c0de5d:  int3     
+140c0de5e:  int3     
+140c0de5f:  int3     

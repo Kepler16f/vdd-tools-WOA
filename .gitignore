@@ -1,0 +1,47 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+.vs/
+*.user
+
+# Rust / Tauri build artifacts
+**/target/
+*.pdb
+
+# C++ / WDK build outputs & toolchains
+rustup-init.exe
+uu-idd-arm64/wdkroot/
+uu-idd-arm64/wdk_nuget/
+uu-idd-arm64/build/
+uu-idd-arm64/build_x64/
+uu-idd-arm64/build-flex/
+uu-idd-arm64/dist/
+uu-idd-arm64/superscreen/out-*/
+uu-idd-arm64/superscreen/*.log
+uu-idd-arm64/superscreen/*.sha256
+uu-idd-arm64/*.log
+
+# Private keys & local test certificates
+uu-idd-arm64/cert/
+
+# Third-party / proprietary binaries, backups, and patch artifacts
+uu-idd-arm64/vendor/
+uu-idd-arm64/patched/
+uu-idd-arm64/backup/*.orig
+uu-idd-arm64/repair-20261216/**/*.exe
+uu-idd-arm64/repair-20261216/**/*.dll
+uu-idd-arm64/repair-20261216/**/*.bak
+uu-idd-arm64/repair-20261216/**/*.before
+uu-idd-arm64/repair-20261216/**/*.csv
+uu-idd-arm64/repair-20261216/**/*.log
+uu-idd-arm64/superscreen/check-2031/
+uu-idd-arm64/superscreen/recovery-2034/
+uu-idd-arm64/deskguard/test/fixture/bin/
+
+# Scratch captures & large disasm dumps
+uu-idd-arm64/analysis/*.png
+uu-idd-arm64/analysis/*.html
+uu-idd-arm64/analysis/*.json
+uu-idd-arm64/analysis/*.disasm.txt
+uu-idd-arm64/analysis/oscheck.txt
+uu-vdd-toolbox/tauri-preview*.png

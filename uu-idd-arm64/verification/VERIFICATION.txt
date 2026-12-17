@@ -1,0 +1,532 @@
+VERIFICATION — UU 远程 ARM64 虚拟显示驱动
+===========================================
+
+环境
+- OS: Microsoft Windows 11 企业版 10.0.22631, ARM 64 位处理器
+- SecureBoot=True (Confirm-SecureBootUEFI)
+- CI/Operational Event 3084: "Code Integrity will enable WHQL driver enforcement for this boot session. Settings 0x0. Exemption 1."
+- bcdedit /set testsigning on → "该值受安全引导策略保护，无法进行修改或删除" (test signing 不可用)
+
+原故障 (Observed)
+- C:\Program Files\Netease\GameViewer\bin\drivers\GameViewerIddDriver\GameViewerIddDriver.dll: PE32+ x86-64
+- INF Manufacturer: NTamd64, NTamd64.10.0...22000 (无 ARM64)
+- setupapi.dev.log 2026/12/15 23:43:41: No matching drivers found in single INF; Error 0xe0000228; Exit FAILURE(0x00000103)
+
+签名路线实测
+- 原版 UU DLL/目录: cat signer = Microsoft Windows Hardware Compatibility Publisher (WHQL)
+- 自签单证书 + CA 链证书: signtool verify /pa 成功, pnputil /add-driver → 0x800B0109 (失败)
+- SignPath/GlobalSign 签名的 MttVDD ARM64: pnputil → 0x800B0109 (失败)
+- spacedeskdisplay.cat (微软 WHQL 签名): pnputil /add-driver .../spacedeskdisplay.inf /install → "已成功添加驱动程序程序包", 发布名称 oem109.inf
+
+编译产物
+- build/GameViewerIddDriver.dll: PE32+ ARM64, 导出 FxDriverEntryUm
+  sha256 dc1f96120a4d253f96649205d5034d792a3e5371d0a7f1ab987bd2a7cd7e9874
+- 原版 UU GameViewerIddDriver.dll sha256 5c584ea95474957983c0ae0862d2c1844d558d78b4b2c7c7a9ad704092240a5e
+- 接口 GUID: {C5710012-F569-4079-8414-564AB6328347} (从 UU DLL 与 GameViewerServer.exe 中提取, 与 IOCTL 0x30C004 一同确认)
+
+设备/接口 (Observed)
+- InstanceId SWD\DEVGEN\GAMEVIEWERIDDDRIVER
+- HardwareIDs {VID_DATRONICSOFT_PID_SPACEDESK_VIRTUAL_DISPLAY_0003, Root\GameViewerIddDriver, GameViewerIddDriver}
+- Status OK, Class Display, Problem CM_PROB_NONE
+- FriendlyName / Win32_VideoController.Name = GameViewer Virtual Display Adapter
+- HKLM\SYSTEM\CurrentControlSet\Control\DeviceClasses\{C5710012-F569-4079-8414-564AB6328347} 存在
+- build\idd_test.exe status → DEVICE_CREATED=1
+
+IOCTL 实测
+- idd_test.exe plug 0 0 → PLUG OK index=0 edid=0; 设备接口路径 \\?\swd#devgen#gamevieweridddriver#{c5710012-...}
+- idd_test.exe modes 0 2560 1600 120 1600 2560 120 3840 2160 120 3840 2160 60 1920 1080 144 1920 1080 60 → MODES OK count=6
+- Win32_DesktopMonitor 出现 1600x2560 显示器; DISPLAY\DELD0E6\... (S2719DGF) 存在
+- idd_test.exe out 0 → OUT OK
+
+UU 服务端补丁表 (GameViewerServer.exe, ImageBase 0x140000000)
+VA            | 原始字节                   | 改为                    | 效果
+0x1402A8810   | 48 89 5c 24 08 48          | B8 01 00 00 00 C3       | getAdapterCount 固定返回 1，跳过驱动重装
+0x14003EF7C   | e9 ef b7                  | 31 C0 C3                | needUpdate → false
+0x14002D5AB   | e9 90 dc 27               | 6A 01 58 C3             | updateDriver thunk → true
+0x14004F75A   | e9 c1 a7 25               | 6A 01 58 C3             | installDriver thunk → true
+0x1402D3170   | 48 89 5c                  | 31 C0 C3                | driver_remove 空操作(success)
+0x1402D3290   | 48 89 5c                  | 31 C0 C3                | device_remove 空操作(success)
+0x1402D3D60   | 40 55 53                  | 31 C0 C3                | driver_cleanup 空操作(success)
+0x1402D1A40   | 48 89 5c                  | 31 C0 C3                | driver_install 空操作(success)
+0x1402D5040   | 40 53 56                  | 31 C0 C3                | driver_update 空操作(success)
+0x1402D5150   | 48 89 5c                  | 31 C0 C3                | UpdateDriverForPlugAndPlayDevices 包装 → success
+0x1402D0FB0   | 40 55 53                  | 31 C0 C3                | device_create 空操作(success)
+0x1402D1480   | 4c 8b dc                  | 31 C0 C3                | 设备 matcher → 不匹配(保护宿主设备)
+0x140AECD21   | ff 25 29 1f 62 01         | B8 01 00 00 00 C3       | SetupUninstallOEMInfW thunk → TRUE(不卸载 oem*.inf)
+
+- 原版 sha256 176bf27fff5efa29a5710c5c9c765dd352b04f5c2fac1fc444248acfa47a843e
+- 补丁版 sha256 df8aea6854285c5c31c986652d6009be305c55b9a78d9548f922d7d5dd192554
+- 补丁后重启 UU service/client: server 监听 56948/43413, client PID 21540 窗口"网易UU远程", 设备 Status OK/接口存在, 未再出现 INF 卸载/文件删除的 setupapi 记录
+
+四件套
+- MODIFIED_FILE: patched/GameViewerServer.exe + build/GameViewerIddDriver.dll
+- DIFF_FILE: 上表 + analysis/patch_uu.py (字节级补丁生成脚本)
+- VERIFICATION: 本文件
+- ROLLBACK: scripts/rollback.ps1 (还原服务端、移除设备、恢复 UMDF DLL、删除计划任务)
+
+
+===========================================
+追加验证 2026-12-16 21:00-21:10 (ROOT 持久化 + 任意分辨率)
+===========================================
+
+环境不变: Windows 11 22631 ARM64, SecureBoot=True, WHQL 强制.
+
+问题 1: 重启后设备消失
+- 原因 (Observed): 旧设备 SWD\DEVGEN\GAMEVIEWERIDDDRIVER 重启后为 CM_PROB_PHANTOM/Present=False;
+  旧脚本 `if(!$dev)` 对幽灵节点判真, 跳过 devgen /add, 设备无法恢复.
+- 修复: devgen /add /bus ROOT (帮助原文: "ROOT enumerates a root device that will persist across reboot").
+- 新实例: ROOT\DEVGEN\GAMEVIEWERIDDDRIVER
+  Status=OK Present=True Problem=CM_PROB_NONE Class=Display
+  FriendlyName=GameViewer Virtual Display Adapter
+  DEVPKEY_Device_DriverInfPath=oem109.inf
+  Enum 键: DeviceDesc/FriendlyName 已设置, ConfigFlags=0, Service=WUDFRd,
+  HardwareID={VID_DATRONICSOFT_PID_SPACEDESK_VIRTUAL_DISPLAY_0003, Root\GameViewerIddDriver, GameViewerIddDriver}
+- Win32_VideoController: "GameViewer Virtual Display Adapter" Status=OK, DriverVersion=10.2.398.176
+- 接口存在; build\idd_test.exe status -> DEVICE_CREATED=1
+
+启动兜底实测
+- 任务 UU-ARM64-VDD-Boot: SYSTEM / AtStartup / RunLevel Highest
+  脚本 C:\Program Files\UU-VDD\ensure-vdd.ps1
+- devcon remove "@ROOT\DEVGEN\GAMEVIEWERIDDDRIVER" -> 1 device(s) removed; idd_test status -> DEVICE_CREATED=0
+- schtasks /run /tn UU-ARM64-VDD-Boot -> LastTaskResult=0
+- ensure-vdd.log: "creating ROOT device" / "final status=OK present=True"
+- 复测: Status=OK, FriendlyName=GameViewer Virtual Display Adapter, idd_test status -> DEVICE_CREATED=1
+
+问题 2: 任意分辨率驱动无法加载
+- 原因 (Observed): 新驱动自带 INF + 自签 catalog, pnputil /add-driver 报 0x800B0100
+  ("Driver package catalog file does not contain a signature, and Code Integrity is enforced").
+- 修复: 不安装其 INF, 继续替换 WHQL spacedesk 宿主的 UMDF 服务 DLL.
+- 新驱动: superscreen/out-driver/GameViewerIddDriver.dll -> build-flex/GameViewerIddDriver.dll
+  sha256 444217522fa15a2c715fd1da87f03d7a09b5228ec805e2a399111cfcef9a587b (PE32+ ARM64, FxDriverEntryUm)
+- UMDF 目标文件为 DriverStore 硬链接 (LinkType=HardLink, Owner=TrustedInstaller:
+  spacedeskdisplay.inf_arm64_2646e9eadb9a5429\arm64\spacedeskDisplayUmode1_4.dll)
+  替换前 takeown + icacls 授权; 替换后 UMDF 与 DriverStore 两处哈希均为 4442175...
+
+任意分辨率实测 (build-flex DLL)
+- idd_test plug 0 99 -> PLUG OK (edid-less; 新驱动忽略 EDID)
+- 0x30C00C 下发 [1080x2400@60, 1440x3200@60, 1920x1080@60, 2560x1600@120]
+- 驱动日志 C:\ProgramData\uu-vdd-flex.log:
+  IOCTL 30c00c inlen=56 head=0,4
+  Update idx=0 prepare=0 count=5 ...
+  Replug idx=0 count=5
+  Departed idx=0
+  GetDefaultModes in=0 count=5 / QueryModes in=0 count=5
+  Replug arrival status=0
+- SetDisplayConfig 自定义时序 1080x2400@60: validate=0 apply=0
+- 重新查询虚拟 target: NOW virtual 1080 x 2400 @ 60, NOW source 1080 x 2400
+- 恢复 topology internal -> 0; OUT OK
+- 说明: 不重插时 IddCxMonitorUpdateModes 后没有任何 GetDefaultModes/QueryModes 回调,
+  Windows 仍按旧默认模式表拒绝 1080x2400 (ChangeDisplaySettings -2 / DISP_CHANGE_BADMODE),
+  因此驱动在收到 0x30C00C 时执行 departure + arrival (同 ContainerId) 刷新模式表.
+
+当前关键哈希
+- build-flex/GameViewerIddDriver.dll  444217522fa15a2c715fd1da87f03d7a09b5228ec805e2a399111cfcef9a587b
+- UMDF spacedeskDisplayUmode1_4.dll  444217522fa15a2c715fd1da87f03d7a09b5228ec805e2a399111cfcef9a587b
+- UMDF GameViewerIddDriver.dll        444217522fa15a2c715fd1da87f03d7a09b5228ec805e2a399111cfcef9a587b
+- oem109.inf                          a0febd7ab68e8c752bc56a8f0fe52b552fb371520ccf7526543c4db6dd12af8c
+- GameViewerServer.exe (live)         29f6217aa3918943808ac8165c32740548ae6e8698056fe823b81bc658de087c
+- GameViewer.exe (live)               28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c
+- scripts/install-root-vdd.ps1        d43770954db88fa9f9553c8385571081e792b831fa355574c315673b034ba121
+- scripts/ensure-vdd.ps1              325103731c484a6918b93fc72e4ddf8b2d0ddec040af2af2bcc66ee5a804f16a
+
+四件套 (本轮)
+- MODIFIED_FILE: build-flex/GameViewerIddDriver.dll + C:\Program Files\UU-VDD\* + ROOT 设备
+- DIFF_FILE: verification/DIFF-driver-flex.patch (相对 superscreen/baseline)
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 真实重启后的自动恢复: 已完成 (22:02 重启后 Status=OK)
+- UU 客户端实际点击“超级屏/无线副屏”的端到端: NOT RUN (服务端 29F621/客户端 28C5E0 保持上一轮已验证状态)
+
+
+===========================================
+追加验证 2026-12-16 22:20-23:00 (首帧后卡死/黑屏修复)
+===========================================
+
+现象
+- 用户报告: 虚拟屏可以出第一帧, 随后几乎无法操作, 最终电脑黑屏.
+
+证据 (Observed)
+- C:\ProgramData\uu-vdd-flex.log 记录连续 45/49 模式更新, 以及多达 608 次
+  "Replug idx / Departed / arrival" 循环; 每次 0x30C00C 都 departure+arrival.
+- 显示事件日志每约 2 秒出现一次 "对 SetDisplayConfig() API 的调用中调用方指定了
+  SDC_FORCE_MODE_ENUMERATION 标志" (Display/4107).
+- System 日志无 Display 4101 (TDR), 无 WUDFHost 崩溃, 无 Kernel-Power 41.
+  说明不是 GPU 超时, 而是显示栈被反复热拔插拖死/黑屏.
+
+根因
+- UU 服务端补丁 display301 把流程改成"先插屏, 再用 0x30C00C 更新";
+- 新驱动又在每次 0x30C00C 时强制 departure+arrival 以刷新默认模式表;
+- 两步叠加 = 插屏后持续热拔插, 活跃 swapchain 被反复销毁.
+
+修复
+1. 驱动支持 0x30C010 (IOCTL_PREPARE_MODES) 插屏前预暂存; UU 原始流程就是
+   "先预配置 0x30C010, 再 0x30C004 插屏", arrival 直接使用暂存模式表.
+2. 0x30C00C 在显示器存在时只调用 IddCxMonitorUpdateModes, 不再 departure/arrival;
+   列表相同则直接去重返回.
+3. 服务端从 29F621 (display301 补丁版) 恢复为 DF8AEA (仅 13 处防卸载补丁),
+   保留 UU 原始 "预配置→插屏" 顺序. 29F621 备份:
+   repair-20261216/display301/GameViewerServer.exe.display301.bak
+4. 移除驱动内所有 FlexLog 文件写入 (避免 IddCx 回调里做同步文件 IO).
+
+验证 (Observed)
+- 启动兜底: 22:02 真实重启后 ROOT 设备仍 Status=OK, DriverInfPath=oem109.inf.
+- 预暂存: 0x30C010 发送 [1080x2400@60,1440x3200@60,1920x1080@60] 后 0x30C004;
+  GDI 模式表 = 1080x2400@60, 1280x720@60, 1440x3200@60, 1920x1080@60.
+  说明暂存列表在 arrival 前生效.
+- 无重插: 连续 10 次 0x30C00C 后监视器实例仍为
+  MONITOR\Default_Monitor\{4d36e96e-...}\0007 (no_replug True).
+- 压力: 20 次相同列表 + 20 次变化列表更新全部毫秒级返回, 设备 DEVICE_CREATED=1.
+- 当前环境锁屏 (LogonUI 运行), SetDisplayConfig 返回 5 (拒绝访问);
+  活跃流画面的人工验证需要解锁后执行.
+
+当前关键哈希 (本轮)
+- build-flex/GameViewerIddDriver.dll  5cd73a218e8c07c937bea4081ac029ac10804b42225a32de0745b7d42e8152be
+- UMDF spacedeskDisplayUmode1_4.dll  5cd73a218e8c07c937bea4081ac029ac10804b42225a32de0745b7d42e8152be
+- UMDF GameViewerIddDriver.dll        5cd73a218e8c07c937bea4081ac029ac10804b42225a32de0745b7d42e8152be
+- GameViewerServer.exe (live)         df8aea6854285c5c31c986652d6009be305c55b9a78d9548f922d7d5dd192554
+- GameViewer.exe (live)               28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c
+- scripts/install-root-vdd.ps1        5f9e963fb886c3f970104f0c1cc6de91d453a761b276078048e945183235ab6b
+- scripts/ensure-vdd.ps1              325103731c484a6918b93fc72e4ddf8b2d0ddec040af2af2bcc66ee5a804f16a
+- DIFF_FILE                            verification/DIFF-driver-flex.patch (3138 行)
+
+四件套 (本轮)
+- MODIFIED_FILE: build-flex/GameViewerIddDriver.dll + UMDF DLL + GameViewerServer.exe(df8aea)
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1 (+ display301.bak 可还原 29F621)
+
+未完成 / NOT RUN
+- 解锁后的活跃流画面验证: NOT RUN (锁屏下 SetDisplayConfig=5)
+
+
+===========================================
+追加验证 2026-12-16 23:10-23:25 (调整缩放比例时偶发卡死修复)
+===========================================
+
+现象
+- 用户报告: 基本可用, 但调整缩放比例有时卡死.
+
+证据 (Observed)
+- 23:00:37, 23:03:02/04, 23:04:13/15/47, 23:06:06/22 显示事件日志出现
+  SetDisplayConfig(...SDC_FORCE_MODE_ENUMERATION) (Display/4107).
+- 系统日志无 Display 4101 (TDR), 无 WUDFHost 崩溃, 本次会话未重启.
+- 会话锁屏时 SetDisplayConfig 返回 5 (拒绝访问), 属系统限制.
+
+根因
+1. IndirectMonitorContext::UnassignSwapChain 通过 SwapChainProcessor 析构
+   WaitForSingleObject(thread, INFINITE) 等工作线程; 缩放/DWM 重配显示会
+   触发 swapchain 回收/重建, worker 若在 in-flight IddCx 调用里, DWM 线程被
+   无限阻塞 -> 卡死.
+2. 缩放重配期间 UU 可能发 0x30C00C; 旧实现活跃显示器上直接
+   IddCxMonitorUpdateModes + publish(list), 模式查询回调读取同一 snapshot,
+   计数/填充两次查询间可能变化.
+
+修复 (build 671506e1...)
+1. SwapChainProcessor 改为 shared_ptr + 自持引用; StopProcessor 仅 RequestStop,
+   最多轮询 100ms, 超时由 worker 异步退出 (对象由 shared_ptr 保活),
+   UnassignSwapChain 不再 INFINITE 阻塞 DWM.
+2. 0x30C00C 在 swapchain 活跃时只暂存 (deferred-active), 不 publish、不调
+   IddCxMonitorUpdateModes; 非活跃时保持去重 + UpdateModes.
+3. StabLog 改为无锁内存环形日志 (128x160), 不再在显示线程做文件 IO;
+   新增只读 IOCTL 0x30C3C0 可取回日志.
+4. 安装脚本在 devcon update 后复核 UMDF DLL 哈希, 不一致则 takeown+重写.
+
+验证 (Observed, 锁屏解除后)
+- IOCTL 0x30C3C0 读回环形日志成功 (GET_LOG ok True).
+- swapchain 活跃期间两次不同模式更新:
+  "update deferred-active idx=0 count=4" / "count=3", 未进入 IddCx.
+- assign/unassign 生命周期: 多次 assign begin->end / unassign begin->end
+  均在 1-150ms 内完成; proc stop requested 与 proc run exit 计数一致.
+- 10 轮 SetDisplayConfig extend/internal 压力: 全部返回 0, 最慢 2141ms
+  (Windows 显示重配本身), 无挂起; worker 全部退出, active=1, out=True.
+- 设备保持 Status=OK, DEVICE_CREATED=1.
+
+当前关键哈希 (本轮)
+- build-flex/GameViewerIddDriver.dll  671506e1e8891ce8c6ea598ce02dded365db3180b7696d22e494f001223a02d3
+- UMDF spacedeskDisplayUmode1_4.dll  671506e1e8891ce8c6ea598ce02dded365db3180b7696d22e494f001223a02d3
+- UMDF GameViewerIddDriver.dll        671506e1e8891ce8c6ea598ce02dded365db3180b7696d22e494f001223a02d3
+- GameViewerServer.exe (live)         df8aea6854285c5c31c986652d6009be305c55b9a78d9548f922d7d5dd192554
+- GameViewer.exe (live)               28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c
+- scripts/install-root-vdd.ps1        5f9e963fb886c3f970104f0c1cc6de91d453a761b276078048e945183235ab6b
+- scripts/ensure-vdd.ps1              325103731c484a6918b93fc72e4ddf8b2d0ddec040af2af2bcc66ee5a804f16a
+- DIFF_FILE                            verification/DIFF-driver-flex.patch (3247 行)
+
+四件套 (本轮)
+- MODIFIED_FILE: build-flex/GameViewerIddDriver.dll + UMDF DLL
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 真实 UU 超级屏 + 调整缩放比例的人工复现: NOT RUN (需连接安卓端)
+
+
+===========================================
+追加验证 2026-12-16 23:28-23:40 (插拔循环/看门狗复位修复)
+===========================================
+
+现象
+- 用户报告: 现在会不断插拔虚拟显示器, 然后卡死.
+- 上一轮 671506e1 版本 (活跃期 0x30C00C 只暂存 + swapchain 停止最多等 100ms).
+
+证据 (Observed)
+- 23:27:22 机器真实重启 (此前 22:02 启动的会话被强制复位).
+- 23:26:39 LiveKernelEvent 0x1b8 (参数 8,0,0,0) 生成 C:\ProgramData\...\Kernel_1b8_*.wer.
+- 23:27:04 产生 LiveKernelReports\WATCHDOG4401\WATCHDOG4401-20261216-2327.dmp.
+- 23:27:27 Kernel-Power 41/142: "系统已停止响应, 硬件监视器触发系统重置".
+- 23:27:49 WER Critical_DWM: EventType=WindowsBlackScreenDiagnosticsV1,
+  签名 DWM/Unknown/ColorBits/LongPowerButtonHold.
+- 23:26:36 HuaweiPenAPP 在 SystemEvents_DisplaySettingsChanged 崩溃; 23:16:02 Explorer 崩溃.
+- 23:23:13 Display 4107 SetDisplayConfig(...SDC_FORCE_MODE_ENUMERATION).
+- 注: 重启前驱动内存环形日志随 WUDFHost 重启丢失, 无法直接看到当时的 IOCTL 序列.
+
+根因判断
+- 上一轮把活跃期 0x30C00C 改成只暂存不生效 (deferred-active):
+  UU 下发模式后读回/配置发现未生效, 触发插拔重试 -> 显示栈 watchdog 复位.
+- 同时 swapchain 停止最多等 100ms 导致旧 swapchain 可能在 Unassign 返回后才删除,
+  可能加重 DWM 重配异常.
+
+修复 (build 9b7cbea8...)
+1. 回退 deferred-active: 0x30C00C 相同列表去重; 列表变化立即
+   publish + IddCxMonitorUpdateModes; 仍然绝不 departure/arrival.
+2. swapchain 停止: shared_ptr 自持 worker; StopProcessor 最多轮询 50x10ms
+   (重载下实际可达 1s+), 正常等到 worker 退出(删除旧 swapchain)再返回;
+   超时才 reset 让 worker 异步收尾.
+3. 诊断: 保留内存环形日志 (IOCTL 0x30C3C0); 新增仅 IOCTL 线程写穿文件日志
+   C:\ProgramData\uu-vdd-io.log (FILE_FLAG_WRITE_THROUGH), 硬复位后仍可追溯
+   UU 的 plug/out/update 序列; 不在显示线程写文件.
+
+验证 (Observed)
+- 活跃期不同列表更新: 日志 "update applied idx=0 status=00000000",
+  随后 DWM 正常 assign/unassign/assign, 每次 9-35ms.
+- 10 轮 SetDisplayConfig extend/internal 压力全部返回 0, 最慢 2604ms;
+  proc stop requested 与 proc run exit 正常; 设备保持 DEVICE_CREATED=1.
+- 预暂存 0x30C010 仍正常, 插屏 GDI 表含 1080x2400/1440x3200/1920x1080.
+- 当前: 设备 OK, 接口存在, UU 服务运行 (df8aea), 启动任务 Ready.
+
+当前关键哈希 (本轮)
+- build-flex/GameViewerIddDriver.dll  9b7cbea82a0682e26a9ebb2c3d66c6d4f285f1a936f641c5ae803cde2f17ea9a
+- UMDF spacedeskDisplayUmode1_4.dll  9b7cbea82a0682e26a9ebb2c3d66c6d4f285f1a936f641c5ae803cde2f17ea9a
+- GameViewerServer.exe (live)         df8aea6854285c5c31c986652d6009be305c55b9a78d9548f922d7d5dd192554
+- GameViewer.exe (live)               28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c
+- scripts/install-root-vdd.ps1        5f9e963fb886c3f970104f0c1cc6de91d453a761b276078048e945183235ab6b
+- scripts/ensure-vdd.ps1              325103731c484a6918b93fc72e4ddf8b2d0ddec040af2af2bcc66ee5a804f16a
+- DIFF_FILE                            verification/DIFF-driver-flex.patch (3270 行)
+
+四件套 (本轮)
+- MODIFIED_FILE: build-flex/GameViewerIddDriver.dll + UMDF DLL
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 修复后的真实 UU 插拔/缩放复现: NOT RUN (需用户连接安卓端测试)
+
+
+===========================================
+追加验证 2026-12-17 00:0x (拔插循环真正根因: 诊断 IOCTL 撞号 0x30C014)
+===========================================
+
+日志证据 (C:\ProgramData\uu-vdd-io.log, 23:53-23:56, 2491 行)
+每 1.5-3 秒重复一轮:
+  23:54:01.890 update idx=0 prepare=1 hasMonitor=1 count=45
+  23:54:01.978 ioctl 30c010 -> 00000000
+  23:54:02.089 ioctl 30c014 -> c0000023          <-- BUFFER_TOO_SMALL (我们的 GET_LOG 撞号)
+  23:54:02.524.. 26x ioctl 30c004 -> c0000033   (STATUS_ERROR_MONITOR_EXISTS)
+  23:54:02.729 ioctl 30c008 -> 00000000         (plug out 成功)
+  23:54:02.737 ioctl 30c004 -> 00000000         (plug in 成功)
+  23:54:03.267 update idx=0 prepare=1 hasMonitor=1 count=45  (下一轮)
+- UU 的 IOCTL 功能号: 0x1001=0x30C004, 0x1002=0x30C008, 0x1003=0x30C00C,
+  0x1004=0x30C010, 0x1005=0x30C014 (UU 自己的).
+- 上一版把 IOCTL_CHANGER_IDD_GET_LOG 定义在 0x30C014 (function 0x1005), 与 UU 冲突.
+- 5CD73A 版本没有 GET_LOG, 0x30C014 返回 NOT_IMPLEMENTED, 用户当时反馈“基本可用”;
+  加入 GET_LOG 后 (671506E1/9B7CBEA8) 变成拔插循环 -> 看门狗复位.
+
+修复 (build 8e2a31d7...)
+- IOCTL_CHANGER_IDD_GET_LOG 功能号改为 0x10F0, CTL_CODE -> 0x30C3C0 (未占用).
+- 0x30C014 恢复走 default -> STATUS_NOT_IMPLEMENTED.
+- 保留: 0x30C00C 去重 + 立即 publish/IddCxMonitorUpdateModes; 0x30C010 预暂存;
+  swapchain 停止 50x10ms 有界等待; 控制路径写穿日志 C:\ProgramData\uu-vdd-io.log.
+
+验证 (Observed)
+- DeviceIoControl 0x30C014: ok=False, GetLastError=1 (ERROR_INVALID_FUNCTION).
+- DeviceIoControl 0x30C3C0: ok=True, 读回 45 字节环形日志.
+- 设备 Status=OK, idd_test status -> DEVICE_CREATED=1.
+- 构建哈希: 8e2a31d7917723dcacdaa0a51964e34a06b473948b18864f49cb211aa71e2a64
+- 未占用功能号留档: 自定义仅用 0x10F0 (0x30C3C0).
+
+四件套 (本轮)
+- MODIFIED_FILE: superscreen/driver/Public.h + Driver.cpp -> build-flex/GameViewerIddDriver.dll
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 用户连接安卓端后的真实 超级屏 + 缩放 复测: NOT RUN
+
+
+===========================================
+追加验证 2026-12-17 00:35-00:55 (拔插循环真正根因: 缺少 EDID 显示器身份)
+===========================================
+
+新日志证据 (uu-vdd-io.log, 00:28-00:31, 8e2a31d7 构建, 0x30C014 已返回 c0000002)
+- 00:28:47 初始: 0x30C010(prepare=1, hasMonitor=0, 45 模式) -> 0x30C004 成功.
+- 00:29:27 起循环 (约 2-3 秒一轮):
+  0x30C010(prepare=1, hasMonitor=1, 45 模式) -> 成功
+  0x30C014 -> c0000002 (已是 NOT_IMPLEMENTED)
+  0x30C004 x26 -> c0000033 (STATUS_ERROR_MONITOR_EXISTS)
+  0x30C008 -> 成功 (plug out)
+  0x30C004 -> 成功 (plug in)
+  环日志: 每次 plug 成功后 DWM assign, 约 0.25s 后 UU 主动 unassign/out.
+
+反汇编结论 (UU 原版 x64 GameViewerIddDriver.dll)
+- IOCTL 分发表: 0x30C004->0x180002ff8 (plug in), 0x30C008->0x1800033a0 (out),
+  0x30C00C->0x180003a8c (update modes), 0x30C010->0x180003870 (set global modes),
+  0x30C014->读 1 字节写全局变量.
+- 0x30C004 handler (0x1800030cb): m_Monitors[idx]!=NULL -> 返回 0xC0000033,
+  与我们的行为一致.
+- 0x30C004 handler 0x18000318b 起: MonitorEDID<2 时使用 s_SampleMonitors[edid]
+  的 128 字节 EDID 作为 MonitorDescription; >=2 时才 DataSize=0.
+- UU 服务端 0x1402ae890 (plug 包装): 对 0x30C004 失败重试 25 次(无 sleep),
+  失败返回 GetLastError (EXISTS 映射 0x7b); 调用方 0x140ed0627 见到 0x7b 则
+  执行 0x1400083be (plug out) 再 plug 并返回最后结果; 上层周期重试.
+
+根因
+- flex 驱动此前忽略 MonitorEDID, 始终创建无 EDID 的 Default_Monitor.
+- UU 期望 Dell/Lenovo EDID 身份的显示器; 因枚举到的显示器身份不符, 其显示配置
+  校验失败并周期性重新执行 "0x30C010 配置 -> plug" 流程, 造成不断插拔, 最终
+  看门狗复位 (LiveKernelEvent 0x1b8 / Kernel-Power 41/142 / WATCHDOG4401).
+
+修复 (build 7044afe4...)
+- PlugInMonitor 恢复 EDID 逻辑: MonitorEDID<2 时传入 s_SampleMonitors[edid].pEdidBlock
+  (Dell/Lenovo), >=2 保持 DataSize=0.
+- 新增全局 g_parseModeList (SRWLOCK); 0x30C010/0x30C00C 到来时 SetParseModeList(req.list).
+- IddRustDeskParseMonitorDescription 不再按 EDID 返回固定 3 模式, 改为返回 g_parseModeList
+  (GetParseModeList, 空时 defaults), preferred index=0.
+- GetDefaultDescriptionModes / QueryTargetModes 仍返回 per-monitor snapshot (flex 列表).
+- 保留 0x30C3C0 诊断 IOCTL 与 0x30C014 NOT_IMPLEMENTED; 0x30C00C 去重+即时生效;
+  swapchain 停止 50x10ms 有界等待.
+
+验证 (Observed)
+- 预暂存 [1080x2400@60,1440x3200@60,1920x1080@60] -> plug edid=0:
+  adapter \\.\DISPLAY48 spacedesk Graphics Adapter
+  monitors ['MONITOR\\DELD0E6\\{4d36e96e-...}\\0008']  (Dell EDID 身份)
+  GDI modes [(1080,2400,60),(1280,720,60),(1440,3200,60),(1920,1080,60)]
+- 0x30C00C 更新成功; 设备 Status=OK; idd_test status -> DEVICE_CREATED=1.
+- 当前哈希: 7044afe466b84ad7bf56605ff26a4df7c3e78e7c66bc533ca6bd1f12af9107a5
+- DIFF_FILE 3263 行.
+
+四件套 (本轮)
+- MODIFIED_FILE: superscreen/driver/Driver.cpp -> build-flex/GameViewerIddDriver.dll
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 用户连接安卓端后的真实 超级屏/缩放 复测: NOT RUN
+
+
+===========================================
+追加验证 2026-12-17 01:00-01:10 (锁屏后插拔风暴: plug 幂等)
+===========================================
+
+日志证据 (uu-vdd-io.log, 8e2a31d7 -> 7044afe4 期间)
+- 00:47 初始 0x30C010(hasMonitor=0) + 0x30C004 成功.
+- 00:53 起 (切后台/自动锁屏后) 持续循环约 5 分钟:
+  00:54: plug 487 次 / prepare 19 次 / out 19 次
+  00:55: plug 487 次 / prepare 19 次 / out 19 次
+  00:56: plug 485 次 / prepare 18 次 / out 17 次
+  00:57: plug 514 次 / prepare 19 次 / out 20 次
+  00:58: plug 271 次 / prepare 11 次 / out 24 次
+  每轮: 0x30C010(prepare=1, hasMonitor=1, 45 模式) -> 0x30C014 -> c0000002
+  -> 0x30C004 x26 -> c0000033 -> 0x30C008 -> 0x30C004 成功.
+- 此时显示器身份已是 MONITOR\DELD0E6 (7044afe4), 且 0x30C014 已 NOT_IMPLEMENTED,
+  故循环不是身份/撞号问题, 而是 UU 锁屏显示变更后无条件重跑配置流程,
+  我们返回 MONITOR_EXISTS 触发服务端 25 次重试 + 强制 out/in.
+
+根因
+- UU 服务端 0x1402ae890 的 plug 包装对 0x30C004 失败重试 25 次, 失败码 0x7b
+  触发 0x1400083be (plug out) + plug in; 上层周期重试.
+- 锁屏使 DWM/显示配置变化 (unassign swapchain), UU 重复 0x30C010 + plug.
+
+修复 (build 82e626d1...)
+- IndirectDeviceContext::PlugInMonitor: m_Monitors[idx] != NULL 时不再返回
+  STATUS_ERROR_MONITOR_EXISTS, 而是:
+  1. 取 nextModes[idx].get(GetTickCount64()) (0x30C010 暂存列表);
+  2. CreateIddCxTargetMode 列表 + IddCxMonitorUpdateModes 就地应用;
+  3. publish 新列表, 失败回滚 publish(old), 返回 status (成功为 0);
+  4. StabLog "plug idempotent idx=%u count=%u status=%08x".
+- 保留: EDID 身份 + flex Parse 模式表, 0x30C00C 去重即时生效, 0x30C3C0 诊断 IOCTL,
+  swapchain 停止 50x10ms 有界等待.
+
+验证 (Observed)
+- 测试 analysis/test-idempotent.py:
+  首次 out -> prepare(1080x2400,1920x1080) -> plug 成功;
+  之后显示器存在时连续 4 次 prepare(不同模式表)+plug, 全部一次成功:
+  ring: "plug idempotent idx=0 count=3 status=00000000" x4,
+  ioctl 30c004 -> 00000000 x5, 期间无任何 30c008 拔出.
+- 设备 Status=OK, idd_test status -> DEVICE_CREATED=1.
+- 当前哈希: 82e626d19f944855bb3618fa1e26ebd5e54b3c199019d23b42d75708797d8dce
+- DIFF_FILE 3280 行.
+
+四件套 (本轮)
+- MODIFIED_FILE: superscreen/driver/Driver.cpp -> build-flex/GameViewerIddDriver.dll
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 用户侧真实锁屏/解锁 + 超级屏 复测: NOT RUN
+
+
+===========================================
+追加验证 2026-12-17 01:30-01:40 (分屏/小窗闪烁 + 断连不退屏)
+===========================================
+
+现象
+- 用户: "虚拟屏幕在闪来闪去，而且断开远程连接无法退出并还回显示器";
+  补充: "就是把uu和其他应用分屏了" (Windows Snap 分屏).
+
+日志 (uu-vdd-io.log)
+- 01:25:52 起分屏期间每 0.2-0.3 秒一轮:
+  update prepare=1 hasMonitor=1 count=45 -> 0x30C010 -> 0x30C014 -> c0000002
+  -> 0x30C004 -> 00000000 (幂等 plug 已生效但调用仍极频繁).
+- 01:26:32 机器重启后 UU 断连: 0x30C008 x6 -> c0000034 (无显示器),
+  UU 认为 plug-out 清理失败, 无法退出并还原显示器.
+
+根因
+1. 相同模式表已去重, 但 UU 分屏时 45/49 两种列表来回切换;
+   每次不同列表都调用 IddCxMonitorUpdateModes, DWM 重配 -> 虚拟屏闪烁.
+2. PlugOutMonitor 在无显示器时返回 STATUS_ERROR_MONITOR_NOT_EXISTS(c0000034),
+   UU 断连清理认为失败.
+
+修复 (build c69ec17a...)
+- 新增模式去抖 (SRWLOCK 保护的 g_pendingMode/g_pendingTick/g_lastApplyTick):
+  ShouldApplyModeNow(): 新列表必须与 pending 相同且稳定 >=800ms, 且距上次
+  实际应用 >=2000ms 才允许调用 IddCxMonitorUpdateModes; 否则只暂存并返回成功.
+  成功应用后 MarkModeApplied().
+- plug 幂等路径与 0x30C00C 实时路径均经过去抖; 相同列表仍先 dedup.
+- PlugOutMonitor: 无显示器时返回 STATUS_SUCCESS, 日志 "out idempotent none".
+- ListsEqual() 统一模式表比较.
+
+验证 (Observed)
+- A/B 列表 150ms 间隔交替 10 次:
+  ring: 多数 "update debounced" / "update dedup", 仅稳定后 "update applied" 一次.
+- 连续两次 0x30C008 均成功: 第二次 "out idempotent none idx=0", ioctl 30c008 -> 00000000.
+- 设备 Status=OK, idd_test status -> DEVICE_CREATED=1.
+- 当前哈希: c69ec17af7ac1755f822c260a350606d1df7d1d8ee54cd46d7e2c17f259ebc58
+- DIFF_FILE 3339 行.
+
+四件套 (本轮)
+- MODIFIED_FILE: superscreen/driver/Driver.cpp -> build-flex/GameViewerIddDriver.dll
+- DIFF_FILE: verification/DIFF-driver-flex.patch
+- VERIFICATION: 本节
+- ROLLBACK: scripts/rollback-root.ps1
+
+未完成 / NOT RUN
+- 用户侧真实分屏/小窗 + 断连 复测: NOT RUN
+
+
+

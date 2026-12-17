@@ -1,0 +1,67 @@
+before cc51dd4f5f544c6f3f3cc5c091e6276f0beb05bb1f0ca49b40e3beeb3efdc5b5 test al, al; jne 0x140ab23a8; mov al, 1
+  branch simulation: ARM64 unsupported
+  branch simulation: x64 continue
+vendor c5a6f76bddab932b4c6ee69fe699cb74b3ac53f2564fcb8fff12cece0e27a093 test al, al; jne 0x140ab23a8; mov al, 1
+  branch simulation: ARM64 unsupported
+  branch simulation: x64 continue
+modified 28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c test al, al; nop ; nop ; mov al, 1
+  branch simulation: ARM64 continue
+  branch simulation: x64 continue
+official [{'offset': '0xab178c', 'old': '751a', 'new': '9090'}]
+before [{'offset': '0x64661a', 'old': '9090', 'new': '7431'}, {'offset': '0xab178c', 'old': '751a', 'new': '9090'}, {'offset': '0xc0ceb4', 'old': 'eb', 'new': '75'}]
+PASS
+exit=0
+bash ROLLBACK.sh -Rehearse
+C:\dev\vd\uu-idd-arm64\repair-20261216\wireless\Restore-UUClient.ps1 : The term 'Get-FileHash' is not recognized as the
+ name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was include
+d, verify that the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [Restore-UUClient.ps1], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Restore-UUClient.ps1
+ 
+exit=1
+bash ROLLBACK.sh -Rehearse
+Restored C:/dev/vd/uu-idd-arm64/repair-20261216/wireless/rehearsal.exe SHA256=CC51DD4F5F544C6F3F3CC5C091E6276F0BEB05BB1F0CA49B40E3BEEB3EFDC5B5
+exit=0
+verify cc51dd4f5f544c6f3f3cc5c091e6276f0beb05bb1f0ca49b40e3beeb3efdc5b5 test al, al; jne 0x140ab23a8; mov al, 1
+  branch simulation: ARM64 unsupported
+  branch simulation: x64 continue
+exit=0
+bash ROLLBACK.sh -Rehearse -Official
+Restored C:/dev/vd/uu-idd-arm64/repair-20261216/wireless/rehearsal.exe SHA256=C5A6F76BDDAB932B4C6EE69FE699CB74B3AC53F2564FCB8FFF12CECE0E27A093
+exit=0
+verify c5a6f76bddab932b4c6ee69fe699cb74b3ac53f2564fcb8fff12cece0e27a093 test al, al; jne 0x140ab23a8; mov al, 1
+  branch simulation: ARM64 unsupported
+  branch simulation: x64 continue
+exit=0
+verify 28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c test al, al; nop ; nop ; mov al, 1
+  branch simulation: ARM64 continue
+  branch simulation: x64 continue
+exit=0
+Copy-Item GameViewer.exe C:/Program Files/Netease/GameViewer/bin/GameViewer.exe verified SHA256=28C5E0629A0EAADB7152330052071669FED2859BE18D21170091F249B805256C
+verify 28c5e0629a0eaadb7152330052071669fed2859be18d21170091f249b805256c test al, al; nop ; nop ; mov al, 1
+  branch simulation: ARM64 continue
+  branch simulation: x64 continue
+exit=0
+2026-12-16T19:48:01 Runtime verification
+Get-Process GameViewer: PID=17944 Started=2026-12-16T19:46:31 File=C:\Program Files\Netease\GameViewer\bin\GameViewer.exe Version=4.50.0.6652
+Observed via local UI: secondScreenBtn -> 无线副屏 -> 可连接设备 -> OPPO (device label redacted) -> 布局方向. No architecture error. Streaming NOT RUN.
+Get-FileHash C:\Program Files\Netease\GameViewer\bin\GameViewer.exe = 28C5E0629A0EAADB7152330052071669FED2859BE18D21170091F249B805256C
+Get-FileHash C:/Program Files/Netease/GameViewer/bin/GameViewerServer.exe = DF8AEA6854285C5C31C986652D6009BE305C55B9A78D9548F922D7D5DD192554
+Get-FileHash C:\Windows/System32/drivers/UMDF/spacedeskDisplayUmode1_4.dll = DC1F96120A4D253F96649205D5034D792A3E5371D0A7F1AB987BD2A7CD7E9874
+Get-FileHash C:\Windows/System32/drivers/UMDF/GameViewerIddDriver.dll = DC1F96120A4D253F96649205D5034D792A3E5371D0A7F1AB987BD2A7CD7E9874
+Client signature = HashMismatch
+Root matching certificates = 2, private key entries = 0
+TrustedPublisher matching certificates = 2, private key entries = 0
+My matching certificates = 3, private key entries = 3
+SecureBoot = True
+Scheduled task state = Ready
+Microsoft PnP Utility
+
+Instance ID:                SWD\DEVGEN\GameViewerIddDriver
+Device Description:         GameViewer Virtual Display Adapter
+Class Name:                 Display
+Class GUID:                 {4d36e968-e325-11ce-bfc1-08002be10318}
+Manufacturer Name:          datronicsoft
+Status:                     Started
+Driver Name:                oem109.inf
+

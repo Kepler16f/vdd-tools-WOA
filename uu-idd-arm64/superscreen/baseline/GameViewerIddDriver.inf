@@ -1,0 +1,113 @@
+;
+; GameViewerIddDriver.inf
+;
+
+[Version]
+PnpLockDown=1
+Signature="$Windows NT$"
+ClassGUID = {4D36E968-E325-11CE-BFC1-08002BE10318}
+Class = Display
+ClassVer = 2.0
+Provider=%ManufacturerName%
+CatalogFile=GameViewerIddDriver.cat
+DriverVer = 12/16/2026,1.1.0.0
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTARM64,NTARM64.10.0...22000
+
+[Standard.NTARM64]
+%DeviceName%=MyDevice_Install, Root\GameViewerIddDriver
+%DeviceName%=MyDevice_Install, GameViewerIddDriver
+
+[Standard.NTARM64.10.0...22000]
+%DeviceName%=MyDevice_Install_WIN11, Root\GameViewerIddDriver
+%DeviceName%=MyDevice_Install_WIN11, GameViewerIddDriver
+
+[SourceDisksFiles]
+GameViewerIddDriver.dll=1
+
+[SourceDisksNames]
+1 = %DiskName%
+
+; =================== UMDF Device ==================================
+
+[MyDevice_Install.NT]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT
+CopyFiles=UMDriverCopy
+
+[MyDevice_Install.NT.hw]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT.HW
+AddReg = MyDevice_HardwareDeviceSettings
+
+[MyDevice_HardwareDeviceSettings]
+HKR,, "UpperFilters",  %REG_MULTI_SZ%, "IndirectKmd"
+HKR, "WUDF", "DeviceGroupId", %REG_SZ%, "IddDriverGroup"
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GA;;;UD)"
+
+[MyDevice_Install.NT.Services]
+AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[MyDevice_Install.NT.Wdf]
+UmdfService=GameViewerIddDriver,IddDriver_Install
+UmdfServiceOrder=GameViewerIddDriver
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[IddDriver_Install]
+UmdfLibraryVersion=2.25.0
+ServiceBinary=%12%\UMDF\GameViewerIddDriver.dll
+UmdfExtensions = IddCx0102
+
+[WUDFRD_ServiceInstall]
+DisplayName = %WudfRdDisplayName%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[DestinationDirs]
+UMDriverCopy=12,UMDF ; copy to drivers\umdf
+
+[UMDriverCopy]
+GameViewerIddDriver.dll
+
+; =================== windows11 ==================================
+[MyDevice_Install_WIN11.NT]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT
+CopyFiles=UMDriverCopy
+
+[MyDevice_Install_WIN11.NT.hw]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT.HW
+AddReg = MyDevice_HardwareDeviceSettings
+
+[MyDevice_Install_WIN11.NT.Services]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT.Services
+
+[MyDevice_Install_WIN11.NT.Wdf]
+UmdfService=GameViewerIddDriver,IddDriver_Install_WIN11
+UmdfServiceOrder=GameViewerIddDriver
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[IddDriver_Install_WIN11]
+Include=WUDFRD.inf
+Needs=WUDFRD.NT
+UmdfLibraryVersion=2.25.0
+UmdfExtensions = IddCx0102
+ServiceBinary=%12%\UMDF\GameViewerIddDriver.dll
+
+; =================== Generic ==================================
+
+[Strings]
+ManufacturerName="GameViewer"
+DiskName = "GameViewerIddDriver Installation Disk"
+WudfRdDisplayName="Windows Driver Foundation - User-mode Driver Framework Reflector"
+DeviceName="GameViewer Virtual Display Adapter"
+
+REG_MULTI_SZ  = 0x00010000
+REG_SZ        = 0x00000000
+REG_EXPAND_SZ = 0x00020000
+REG_DWORD     = 0x00010001

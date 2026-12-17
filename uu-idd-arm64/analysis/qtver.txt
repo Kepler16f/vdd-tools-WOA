@@ -1,0 +1,293 @@
+140855a80:  int3     
+140855a81:  int3     
+140855a82:  int3     
+140855a83:  int3     
+140855a84:  int3     
+140855a85:  int3     
+140855a86:  int3     
+140855a87:  int3     
+140855a88:  int3     
+140855a89:  int3     
+140855a8a:  int3     
+140855a8b:  int3     
+140855a8c:  int3     
+140855a8d:  int3     
+140855a8e:  int3     
+140855a8f:  int3     
+140855a90:  int3     
+140855a91:  int3     
+140855a92:  int3     
+140855a93:  int3     
+140855a94:  int3     
+140855a95:  int3     
+140855a96:  int3     
+140855a97:  int3     
+140855a98:  int3     
+140855a99:  int3     
+140855a9a:  int3     
+140855a9b:  int3     
+140855a9c:  int3     
+140855a9d:  int3     
+140855a9e:  int3     
+140855a9f:  int3     
+140855aa0:  int3     
+140855aa1:  int3     
+140855aa2:  int3     
+140855aa3:  int3     
+140855aa4:  int3     
+140855aa5:  int3     
+140855aa6:  int3     
+140855aa7:  int3     
+140855aa8:  int3     
+140855aa9:  int3     
+140855aaa:  int3     
+140855aab:  int3     
+140855aac:  int3     
+140855aad:  int3     
+140855aae:  int3     
+140855aaf:  int3     
+140855ab0:  mov      qword ptr [rsp + 8], rbx
+140855ab5:  push     rdi
+140855ab6:  sub      rsp, 0x20
+140855aba:  lea      rbx, [rcx + 0x40]
+140855abe:  mov      dword ptr [rcx + 0x30], 3
+140855ac5:  lea      rcx, [rip + 0x382d7ac]  ; L"user32.dll"
+140855acc:  mov      dword ptr [rbx], 0x13
+140855ad2:  mov      rdi, rdx
+140855ad5:  call     qword ptr [rip + 0x42c4e45]  ; KERNEL32.dll!GetModuleHandleW
+140855adb:  test     rax, rax
+140855ade:  je       0x140855b0a
+140855ae0:  lea      rdx, [rip + 0x38b3f79]  ; L"敓坴湩潤䍷浯潰楳楴湯瑁牴扩瑵e"
+140855ae7:  mov      rcx, rax
+140855aea:  call     qword ptr [rip + 0x42c4e20]  ; KERNEL32.dll!GetProcAddress
+140855af0:  test     rax, rax
+140855af3:  je       0x140855b0a
+140855af5:  mov      rdx, rbx
+140855af8:  mov      rcx, rdi
+140855afb:  call     rax
+140855afd:  mov      al, 1
+140855aff:  mov      rbx, qword ptr [rsp + 0x30]
+140855b04:  add      rsp, 0x20
+140855b08:  pop      rdi
+140855b09:  ret      
+140855b0a:  mov      rbx, qword ptr [rsp + 0x30]
+140855b0f:  xor      al, al
+140855b11:  add      rsp, 0x20
+140855b15:  pop      rdi
+140855b16:  ret      
+140855b17:  int3     
+140855b18:  int3     
+140855b19:  int3     
+140855b1a:  int3     
+140855b1b:  int3     
+140855b1c:  int3     
+140855b1d:  int3     
+140855b1e:  int3     
+140855b1f:  int3     
+140855b20:  int3     
+140855b21:  int3     
+140855b22:  int3     
+140855b23:  int3     
+140855b24:  int3     
+140855b25:  int3     
+140855b26:  int3     
+140855b27:  int3     
+140855b28:  int3     
+140855b29:  int3     
+140855b2a:  int3     
+140855b2b:  int3     
+140855b2c:  int3     
+140855b2d:  int3     
+140855b2e:  int3     
+140855b2f:  int3     
+140855b30:  mov      qword ptr [rsp + 0x18], rbx
+140855b35:  mov      qword ptr [rsp + 0x20], rsi
+140855b3a:  push     rdi
+140855b3b:  sub      rsp, 0x60
+140855b3f:  mov      rax, qword ptr [rip + 0x3fc55ba]  ; ->14481b100
+140855b46:  xor      rax, rsp
+140855b49:  mov      qword ptr [rsp + 0x50], rax
+140855b4e:  xor      eax, eax
+140855b50:  lea      r8, [rsp + 0x20]
+140855b55:  mov      rbx, rdx
+140855b58:  mov      dword ptr [rsp + 0x24], eax
+140855b5c:  mov      rsi, rcx
+140855b5f:  mov      dword ptr [rsp + 0x28], eax
+140855b63:  lea      rdx, [rsp + 0x28]
+140855b68:  mov      dword ptr [rsp + 0x20], eax
+140855b6c:  lea      rcx, [rsp + 0x24]
+140855b71:  call     0x14006b1da
+140855b76:  cmp      dword ptr [rsp + 0x24], 0xa
+140855b7b:  jne      0x140855c53
+140855b81:  cmp      dword ptr [rsp + 0x28], 0
+140855b86:  jne      0x140855c53
+140855b8c:  cmp      dword ptr [rsp + 0x20], 0x55f0
+140855b94:  jb       0x140855c53
+140855b9a:  movdqa   xmm0, xmmword ptr [rip + 0x38b3eee]  ; L"￿￿￿￿￿￿￿￿"
+140855ba2:  lea      rdx, [rsp + 0x40]
+140855ba7:  mov      rcx, rbx
+140855baa:  movdqu   xmmword ptr [rsp + 0x40], xmm0
+140855bb0:  call     qword ptr [rip + 0x42cd6da]  ; dwmapi.dll!DwmExtendFrameIntoClientArea
+140855bb6:  test     eax, eax
+140855bb8:  jne      0x140855c53
+140855bbe:  lea      rcx, [rip + 0x382d6b3]  ; L"user32.dll"
+140855bc5:  mov      dword ptr [rsi + 0x40], 0x13
+140855bcc:  mov      dword ptr [rsi + 0x30], 5
+140855bd3:  call     qword ptr [rip + 0x42c4d47]  ; KERNEL32.dll!GetModuleHandleW
+140855bd9:  test     rax, rax
+140855bdc:  je       0x140855c53
+140855bde:  lea      rdx, [rip + 0x38b3e7b]  ; L"敓坴湩潤䍷浯潰楳楴湯瑁牴扩瑵e"
+140855be5:  mov      rcx, rax
+140855be8:  call     qword ptr [rip + 0x42c4d22]  ; KERNEL32.dll!GetProcAddress
+140855bee:  test     rax, rax
+140855bf1:  je       0x140855c53
+140855bf3:  lea      rdx, [rsi + 0x40]
+140855bf7:  mov      rcx, rbx
+140855bfa:  call     rax
+140855bfc:  lea      rcx, [rsp + 0x2c]
+140855c01:  call     qword ptr [rip + 0x42c5fe9]  ; Qt5Core.dll!?current@QOperatingSystemVersion@@SA?AV1@XZ
+140855c07:  mov      r9d, 4
+140855c0d:  lea      r8, [rsp + 0x20]
+140855c12:  mov      rcx, rbx
+140855c15:  cmp      dword ptr [rax + 0xc], 0x57fb
+140855c1c:  jge      0x140855c39
+140855c1e:  mov      edx, 0x405
+140855c23:  mov      dword ptr [rsp + 0x20], 1
+140855c2b:  call     qword ptr [rip + 0x42cd667]  ; dwmapi.dll!DwmSetWindowAttribute
+140855c31:  test     eax, eax
+140855c33:  jne      0x140855c53
+140855c35:  mov      al, 1
+140855c37:  jmp      0x140855c55
+140855c39:  mov      edx, 0x26
+140855c3e:  mov      dword ptr [rsp + 0x20], 2
+140855c46:  call     qword ptr [rip + 0x42cd64c]  ; dwmapi.dll!DwmSetWindowAttribute
+140855c4c:  test     eax, eax
+140855c4e:  sete     al
+140855c51:  jmp      0x140855c55
+140855c53:  xor      al, al
+140855c55:  mov      rcx, qword ptr [rsp + 0x50]
+140855c5a:  xor      rcx, rsp
+140855c5d:  call     0x14005cedc
+140855c62:  lea      r11, [rsp + 0x60]
+140855c67:  mov      rbx, qword ptr [r11 + 0x20]
+140855c6b:  mov      rsi, qword ptr [r11 + 0x28]
+140855c6f:  mov      rsp, r11
+140855c72:  pop      rdi
+140855c73:  ret      
+140855c74:  int3     
+140855c75:  int3     
+140855c76:  int3     
+140855c77:  int3     
+140855c78:  int3     
+140855c79:  int3     
+140855c7a:  int3     
+140855c7b:  int3     
+140855c7c:  int3     
+140855c7d:  int3     
+140855c7e:  int3     
+140855c7f:  int3     
+140855c80:  int3     
+140855c81:  int3     
+140855c82:  int3     
+140855c83:  int3     
+140855c84:  int3     
+140855c85:  int3     
+140855c86:  int3     
+140855c87:  int3     
+140855c88:  int3     
+140855c89:  int3     
+140855c8a:  int3     
+140855c8b:  int3     
+140855c8c:  int3     
+140855c8d:  int3     
+140855c8e:  int3     
+140855c8f:  int3     
+140855c90:  int3     
+140855c91:  int3     
+140855c92:  int3     
+140855c93:  int3     
+140855c94:  int3     
+140855c95:  int3     
+140855c96:  int3     
+140855c97:  int3     
+140855c98:  int3     
+140855c99:  int3     
+140855c9a:  int3     
+140855c9b:  int3     
+140855c9c:  int3     
+140855c9d:  int3     
+140855c9e:  int3     
+140855c9f:  int3     
+140855ca0:  int3     
+140855ca1:  int3     
+140855ca2:  int3     
+140855ca3:  int3     
+140855ca4:  int3     
+140855ca5:  int3     
+140855ca6:  int3     
+140855ca7:  int3     
+140855ca8:  int3     
+140855ca9:  int3     
+140855caa:  int3     
+140855cab:  int3     
+140855cac:  int3     
+140855cad:  int3     
+140855cae:  int3     
+140855caf:  int3     
+140855cb0:  int3     
+140855cb1:  int3     
+140855cb2:  int3     
+140855cb3:  int3     
+140855cb4:  int3     
+140855cb5:  int3     
+140855cb6:  int3     
+140855cb7:  int3     
+140855cb8:  int3     
+140855cb9:  int3     
+140855cba:  int3     
+140855cbb:  int3     
+140855cbc:  int3     
+140855cbd:  int3     
+140855cbe:  int3     
+140855cbf:  int3     
+140855cc0:  int3     
+140855cc1:  int3     
+140855cc2:  int3     
+140855cc3:  int3     
+140855cc4:  int3     
+140855cc5:  int3     
+140855cc6:  int3     
+140855cc7:  int3     
+140855cc8:  int3     
+140855cc9:  int3     
+140855cca:  int3     
+140855ccb:  int3     
+140855ccc:  int3     
+140855ccd:  int3     
+140855cce:  int3     
+140855ccf:  int3     
+140855cd0:  mov      eax, dword ptr [rdx]
+140855cd2:  mov      dword ptr [rcx], eax
+140855cd4:  mov      rax, rcx
+140855cd7:  mov      byte ptr [rcx + 4], 1
+140855cdb:  ret      
+140855cdc:  int3     
+140855cdd:  int3     
+140855cde:  int3     
+140855cdf:  int3     
+140855ce0:  mov      eax, dword ptr [r8]
+140855ce3:  mov      dword ptr [rcx], eax
+140855ce5:  mov      rax, rcx
+140855ce8:  mov      byte ptr [rcx + 4], 1
+140855cec:  ret      
+140855ced:  int3     
+140855cee:  int3     
+140855cef:  int3     
+140855cf0:  mov      eax, dword ptr [r8]
+140855cf3:  mov      dword ptr [rcx], eax
+140855cf5:  mov      rax, rcx
+140855cf8:  mov      byte ptr [rcx + 4], 1
+140855cfc:  ret      
+140855cfd:  int3     
+140855cfe:  int3     
+140855cff:  int3     

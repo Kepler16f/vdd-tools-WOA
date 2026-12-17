@@ -1,0 +1,8 @@
+19:59:27.990 Screens=1 | \\.\DISPLAY1 Qualcomm(R) Adreno(TM) 8cx Gen 3 flags=5 MONITOR\CSO0312\{4d36e96e-e325-11ce-bfc1-08002be10318}\0001(3) current=2560x1600@120 server=4784
+20:00:06.208 Screens=2 | \\.\DISPLAY1 Qualcomm(R) Adreno(TM) 8cx Gen 3 flags=5 MONITOR\CSO0312\{4d36e96e-e325-11ce-bfc1-08002be10318}\0001(3) current=2560x1600@60 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217729 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=1920x1080@60 server=4784
+20:00:07.619 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=2560x1440@60 server=4784
+20:00:08.716 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=2560x1440@144 server=4784
+20:00:40.713 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=1920x1200@144 server=4784
+20:00:46.352 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=2560x1440@144 server=4784
+20:01:40.482 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=2560x1440@144 server=4784
+20:01:58.382 Screens=1 | \\.\DISPLAY60 spacedesk Graphics Adapter flags=134217733 MONITOR\DELD0E6\{4d36e96e-e325-11ce-bfc1-08002be10318}\0004(3) current=2560x1440@144 server=4784
