@@ -23,6 +23,7 @@ uu-idd-arm64/*.log
 
 # Private keys & local test certificates
 uu-idd-arm64/cert/
+uu-idd-arm64/upstream/
 
 # Third-party / proprietary binaries, backups, and patch artifacts
 uu-idd-arm64/vendor/
